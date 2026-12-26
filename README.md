@@ -1,175 +1,254 @@
+# 🚀 TeamFlow – AI-Powered Intelligent Project Management & Real-Time Developer Collaboration Platform
+
 <div align="center">
 
-<img src="assets/karne-siddhartha.jpeg" alt="Karne Siddhartha — Full-Stack Software Engineer" width="160" height="160" />
+  <img src="assets/karne-siddhartha.png" alt="Karne Siddhartha - AI and Full Stack Developer, Creator of TeamFlow" width="160" height="160" />
 
-# TeamFlow
+  <h2>TEAMFLOW</h2>
 
-### AI-Powered Intelligent Project Management & Developer Collaboration Platform
+  ### Plan Smarter. Collaborate Faster. Build Better.
 
-**Built by [Karne Siddhartha](https://github.com/KarneSiddhartha)** — Full-Stack Software Engineer
+  **An AI-powered project management and real-time team collaboration platform.**
 
-[![CI](https://img.shields.io/badge/CI-passing-16a34a?style=flat-square)](#quality--verification)
-[![Tests](https://img.shields.io/badge/tests-47%20passing-2563eb?style=flat-square)](#quality--verification)
-[![Coverage](https://img.shields.io/badge/coverage-92%25-0891b2?style=flat-square)](#quality--verification)
-[![Audit](https://img.shields.io/badge/npm%20audit-0%20vulnerabilities-16a34a?style=flat-square)](#quality--verification)
-[![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?style=flat-square)](#tech-stack)
-[![Docker](https://img.shields.io/badge/Docker-ready-2496ed?style=flat-square)](#deployment)
-[![License: MIT](https://img.shields.io/badge/license-MIT-64748b?style=flat-square)](LICENSE)
+  Developed by **[Karne Siddhartha](https://github.com/k-siddhartha-ai)** — AI & Machine Learning Engineer · Full-Stack Developer
 
-> **One-line pitch:** TeamFlow is a production-minded Jira + Slack + AI copilot — real-time Kanban, WhatsApp-grade team chat, analytics, and a streaming AI assistant that writes documents, slides, images, and answers questions about your project and the live web.
+  [GitHub](https://github.com/k-siddhartha-ai) ·
+  [LinkedIn](https://www.linkedin.com/in/karne-siddhartha-163bb1369/) ·
+  [Portfolio](https://k-siddhartha-ai.github.io/portfolio/) ·
+  [Hugging Face](https://huggingface.co/Siddhartha001) ·
+  [Email](mailto:karnesiddhartha04@gmail.com)
+
+  ---
+
+  ![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+  ![React](https://img.shields.io/badge/React-Frontend-61DAFB?style=for-the-badge&logo=react&logoColor=black)
+  ![Node.js](https://img.shields.io/badge/Node.js-Backend-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+  ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
+  ![Socket.IO](https://img.shields.io/badge/Socket.IO-Realtime-010101?style=for-the-badge&logo=socketdotio&logoColor=white)
+  ![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+
+  [![Tests](https://img.shields.io/badge/Tests-47%20passing-2563EB?style=for-the-badge&logo=jest&logoColor=white)](#testing--code-quality)
+  [![Coverage](https://img.shields.io/badge/Coverage-92%25-0891B2?style=for-the-badge)](#testing--code-quality)
+  [![Audit](https://img.shields.io/badge/npm%20audit-0%20vulnerabilities-16A34A?style=for-the-badge)](#testing--code-quality)
+  [![License: MIT](https://img.shields.io/badge/License-MIT-64748B?style=for-the-badge)](LICENSE)
 
 </div>
 
 ---
 
-## 👋 About the Author
+## 🌟 Overview
 
-**Karne Siddhartha** is a full-stack engineer focused on real-time systems, distributed collaboration, and practical AI product engineering. TeamFlow was designed end-to-end — schema, auth, real-time transport, caching, AI provider routing, tests, CI, and deployment — as a portfolio project that demonstrates the engineering standards expected in senior product teams.
+**TeamFlow** is an AI-powered project management and real-time developer collaboration platform built by **Karne Siddhartha** to help individuals, development teams, and organizations plan projects, manage tasks, communicate effectively, and improve productivity.
 
-| | |
-|---|---|
-| 💼 **LinkedIn** | [Add your LinkedIn URL](#) *(update this link before sharing)* |
-| 🐙 **GitHub** | [github.com/KarneSiddhartha](https://github.com/KarneSiddhartha) *(update handle if different)* |
-| ✉️ **Email** | `k.siddhartha.ai@gmail.com` |
-| 🔎 **Search** | Google *"Karne Siddhartha"* · *"Karne Siddhartha TeamFlow"* · *"Karne Siddhartha full stack engineer"* |
+Modern engineering teams juggle disconnected tools for project tracking, chat, file sharing, analytics, and AI assistance. TeamFlow unifies all of them in one secure, real-time workspace.
+
+From interactive drag-and-drop Kanban boards and WhatsApp-grade team chat to burndown/velocity analytics and a streaming AI copilot that generates PDFs, slide decks, images, and answers from your uploaded documents — TeamFlow covers the complete project lifecycle.
+
+**The vision:** an intelligent collaboration workspace where project management, communication, analytics, and AI assistance work together seamlessly — with production-grade engineering behind every layer.
 
 ---
 
-## 🎯 Why TeamFlow Stands Out
+## 🎯 What Makes TeamFlow Different?
 
-Most portfolio apps stop at CRUD. TeamFlow solves the hard problems that appear in real collaboration products, and proves each one with tests and measurements.
+Most portfolio apps stop at CRUD. TeamFlow solves the real engineering problems that appear in collaborative products and proves each one with tests and measurements.
 
-| Challenge | Engineering Solution | Proof |
+| Area | TeamFlow Solution | Engineering Proof |
 |---|---|---|
-| Concurrent drag-and-drop without race conditions | **Fractional indexing** ( LexoRank-style keys ) + server-authoritative neighbor resolution + `version` optimistic concurrency returning `409` on conflict | Unit + integration tests, serializable Prisma transactions |
-| Secure multi-tenant access | bcrypt + **JWT access tokens with rotating refresh tokens and token-family reuse detection**, 4-level RBAC (`OWNER > ADMIN > MEMBER > VIEWER`) enforced on REST and Socket.IO | Auth & security suites, 0 audit vulnerabilities |
-| Chat that feels like WhatsApp, not a message list | Author-only edit/delete (soft delete), emoji reactions with counts + tooltips, emoji picker in composer, typing indicators, ✓✓ read receipts, presence, file/image attachments, and **`chat:sync` snapshot reconciliation on reconnect** so no client ever keeps stale deleted messages | Realtime Supertest + socket suite |
-| Live AI that actually works without a paid key | **4-tier provider strategy**: configured LLM (Gemini / OpenAI / OpenRouter / Groq) → structured knowledge + relevance-guarded Wikipedia lookup → free no-key streaming LLM → honest offline engine; optional live web search via Serper | Streaming Socket.IO, cancellation, tool calling, conversation persistence, `docs/AI.md` |
-| Real generated deliverables, not markdown blobs | Zero-dependency **PDF 1.4 writer**, **OOXML/ZIP `.pptx` writer** with embedded AI images, Markdown export, uploaded PDF/document Q&A (`pdf-parse` v2), exact line-count adherence, no prompt echo | AI test suite + signed preview/download URLs |
-| Fast analytics under load | Indexed parallel SQL aggregations (burndown, velocity, cycle time, workload) + stampede-safe cache | `EXPLAIN ANALYZE` in `docs/PERFORMANCE.md`, reproducible load test |
+| Project Management | Multi-workspace projects, tasks, priorities, assignees, comments, attachments | Shared Zod DTOs, Prisma transactions |
+| Task Organization | Drag-and-drop Kanban with **fractional indexing** + `version` optimistic concurrency (`409` on conflict) | Single-row reorder writes; serializable neighbor resolution |
+| Real-Time Collaboration | Socket.IO rooms, presence, typing indicators, read receipts, @mention fan-out | JWT-authenticated rooms, integration-tested |
+| WhatsApp-Grade Chat | Author-only edit/delete (soft delete), emoji reactions + picker, file/image sharing, **`chat:sync` snapshot on reconnect** | No stale deleted messages after disconnect/reload |
+| Access Management | 4-level RBAC (`OWNER > ADMIN > MEMBER > VIEWER`) enforced on REST and sockets | Auth & security test suites |
+| AI Productivity | Streaming ChatGPT/Perplexity-style copilot with a **4-tier provider strategy**, tool calling, cancellation, persisted conversations | Works even with no API key; honest offline mode |
+| Document Generation | Zero-dependency **PDF 1.4** and **OOXML/ZIP `.pptx` writers**, Markdown export, AI images & 16:9 thumbnails | Signed preview/download URLs |
+| Knowledge Assistance | Uploaded PDF/DOC/TXT/CSV/JSON Q&A (`pdf-parse` v2) + live web search (Serper-compatible) | Document-context isolation + relevance guards |
+| Analytics | Burndown, weekly velocity, status distribution, cycle time, workload | Indexed SQL aggregations + stampede-safe cache |
+| Scalability & Reliability | Modular monorepo, Docker, CI, `/health`, `/metrics` | 59 ms p95 under 12 concurrent workers |
 
 ---
 
-## ✨ Features
+## ✨ Core Features
 
-### 1. Authentication & Authorization
-- bcrypt password hashing, short-lived JWT access tokens, **rotating refresh tokens in HttpOnly cookies** with token-family reuse detection and automatic revocation
-- 4 workspace roles with route- and room-level enforcement: `OWNER > ADMIN > MEMBER > VIEWER`
-- Zod-validated requests everywhere; consistent error envelope and request IDs
+### 1. Authentication & Role-Based Access Control
+- Secure registration and login with bcrypt password hashing.
+- Short-lived JWT access tokens + **rotating refresh tokens in HttpOnly cookies** with token-family reuse detection and revocation.
+- Four workspace roles: `OWNER`, `ADMIN`, `MEMBER`, `VIEWER` — enforced on REST routes and Socket.IO rooms.
+- Zod validation on every input, consistent error envelope, request IDs.
 
-### 2. Projects & Live Kanban
-- Multi-workspace → project → task hierarchy with labels, priorities, assignees, due dates, and activity history
-- **Drag-and-drop board** backed by fractional indexing so reordering updates a single row, not the whole column
-- Optimistic concurrency (`version` + `409 Conflict`) prevents lost updates when two people edit the same task
-- Task modal with comments, `@mentions`, and MIME-validated attachments
+### 2. Intelligent Project Management
+- Create multiple workspaces, projects, and development tasks.
+- Assign tasks, set deadlines, priorities, and statuses; track full activity history.
+- Task modal with descriptions, comments, `@mentions`, and MIME-validated attachments.
+- Interactive drag-and-drop Kanban board backed by fractional indexing and optimistic concurrency so concurrent edits never silently overwrite each other.
 
-### 3. WhatsApp-Grade Real-Time Collaboration
-- **JWT-authenticated Socket.IO rooms** scoped to projects
-- Live task create/update/delete/move propagation and online presence avatars
-- Animated per-user typing indicators and ✓✓ read receipts
-- **Persisted team chat**: image & file sharing, quick reactions (`👍 ❤️ 😂 🎉`), full 12-emoji picker, composer emoji picker, author-only **Edit** with `(edited)` label, author-only **Delete** with `🚫 This message was deleted`, reaction pills with who-reacted tooltips, and **`chat:sync` authoritative snapshot on join/reconnect** to eliminate stale state after disconnects or hot reloads
-- @mention notification fan-out with unread badge and mark-as-read
+### 3. Real-Time Team Collaboration (WhatsApp-Grade)
+- JWT-authenticated Socket.IO project rooms.
+- Instant task create/update/delete/move propagation and online/offline presence avatars.
+- Animated per-user typing indicators and ✓✓ read receipts.
+- Persistent team chat with image & file sharing.
+- **Emoji reactions** (`👍 ❤️ 😂 🎉` quick bar + 12-emoji picker) with reaction pills, counts, and who-reacted tooltips.
+- **Emoji picker in the composer** for inserting symbols into messages.
+- **Author-only Edit** (`(edited)` label) and **author-only Delete** (`🚫 This message was deleted`) — server-enforced.
+- **`chat:sync` authoritative snapshot on join/reconnect** so edits, reactions, and deletions always reconcile across screens.
 
-### 4. Analytics & Performance
-- Burndown, weekly velocity, status distribution, cycle time, and per-member workload charts
-- Composite PostgreSQL indexes, parallel aggregations, stampede-safe in-memory caching, `/metrics` endpoint
+### 4. AI-Powered Assistant
+Google Gemini, OpenAI-compatible APIs, OpenRouter, and Groq — connect any provider at runtime through the 🔑 **Settings modal** (no restart, keys never committed to Git).
 
-### 5. Real-Time AI Copilot (ChatGPT / Perplexity-style)
-- **In-app Settings modal** (🔑 key icon): connect Gemini, OpenAI, OpenRouter, Groq, and Serper live web search at runtime — no restart, keys never committed to Git
-- Streaming responses over authenticated Socket.IO with stop/cancel, conversation history, and executable project tools (create task, rebalance workload, send summary to chat)
-- **4-tier provider strategy** with relevance guards so answers are grounded, not hallucinated
-- **Multimodal generation**: AI images & 16:9 thumbnails, prompt-to-PDF/Markdown documents, multi-slide `.pptx` presentations with embedded images, uploaded PDF/DOC/TXT/CSV/JSON Q&A with document-context isolation
-- Unique per-task AI descriptions with exact requested line counts, clean output with no prompt echo
+- Streaming responses over authenticated Socket.IO with stop/cancel and persisted conversation history.
+- **4-tier provider strategy:** configured LLM → structured knowledge + relevance-guarded Wikipedia lookup → free no-key streaming LLM → honest offline engine.
+- Executable project tools: create task, rebalance workload, send summary to chat.
+- Project summaries, task descriptions (exact requested line counts, unique per task, no prompt echo), planning assistance, and workload optimization.
 
-### 6. Security & Observability
-- Helmet security headers, CORS/Origin allowlist, rate limiting, UUID + MIME-validated uploads, signed document/image URLs
-- `/health` and `/metrics`, structured Pino logs, request IDs
-- **47 passing tests**, **92% line coverage**, **0 npm audit vulnerabilities**, GitHub Actions CI
+### 5. AI Document & Content Generation
+- Generate **PDF documents**, **PowerPoint presentations (.pptx)**, and **Markdown** files.
+- Generate AI **images and 16:9 thumbnails** (embedded into slides when requested).
+- Upload **PDF, DOC, TXT, CSV, JSON** files and ask contextual questions about their contents.
+- Signed preview & download URLs for generated deliverables.
+
+### 6. Live Web Search Integration
+- **Implemented** Serper-compatible live web search (`SEARCH_API_URL` / `SEARCH_API_KEY`) configurable in the in-app Settings modal.
+- Relevance-guarded retrieval so current facts, news, and prices are grounded in live results rather than hallucinated.
+
+### 7. Analytics Dashboard
+- Project progress and task status distribution.
+- Burndown chart, weekly velocity, cycle-time analysis, and per-member workload.
+- Indexed parallel SQL aggregations with stampede-safe caching.
+
+### 8. Security & Reliability
+- bcrypt hashing, JWT rotation, RBAC, Zod validation, rate limiting.
+- Helmet secure headers, CORS/Origin allowlist, UUID + MIME-validated uploads.
+- Structured Pino logging, request IDs, `/health`, `/metrics`, GitHub Actions CI.
 
 ---
 
-## 🏗 Architecture
+## 🏗️ System Architecture
 
 ```mermaid
-flowchart LR
-  subgraph Client["Web (React + Vite + Tailwind)"]
-    UI["Kanban / Chat / Analytics / AI Modal"]
-    SOCK["SocketProvider (single authenticated socket)"]
-  end
-
-  subgraph API["API (Express + TypeScript)"]
-    REST["REST v1 / Zod validation / RBAC"]
-    RT["Socket.IO rooms / presence / chat / AI stream"]
-    AI["AI Copilot → 4-tier provider router → PDF/PPTX/Image writers"]
-    CACHE["Stampede-safe cache"]
-  end
-
-  subgraph Data["PostgreSQL (Prisma)"]
-    DB[("Workspaces · Projects · Tasks · Messages · Reactions · AI Docs")]
-  end
-
-  UI --> REST --> DB
-  UI <--> SOCK <--> RT
-  RT --> DB
-  REST --> CACHE --> DB
-  RT --> AI
-  AI --> DB
+flowchart TD
+    A[React + Vite Frontend] --> B[Express REST API]
+    A <--> C[Authenticated Socket.IO]
+    B --> D[Auth / JWT Rotation / RBAC]
+    B --> E[Projects / Tasks / Kanban / Analytics]
+    B --> F[AI Copilot + Document Writers]
+    C --> G[Rooms / Presence / Chat / AI Stream]
+    D --> H[(PostgreSQL + Prisma)]
+    E --> H
+    G --> H
+    F --> H
+    F --> I[Gemini / OpenAI / OpenRouter / Groq]
+    F --> J[Serper Web Search + Wikipedia]
 ```
 
-**Design decisions:** npm workspaces monorepo with shared Zod schemas/DTOs (`packages/shared`) so API and web share one contract; fractional indexing for O(1) board reorder writes; soft deletes for chat history reconciliation; provider-agnostic AI abstraction so no vendor lock-in. Full tradeoffs and interview Q&A in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+**Architecture principles:** modular backend services, reusable React components, shared TypeScript/Zod contracts (`packages/shared`), secure auth & authorization, event-driven real-time sync, database-backed persistence, provider-independent AI routing, maintainable and testable code.
+
+**Design decisions:** fractional indexing for O(1) board reorder writes; soft deletes + reconnect snapshots for reliable chat state; a 4-tier AI router so the product works with or without paid keys. See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for full tradeoffs and interview Q&A.
 
 ---
 
-## 🧰 Tech Stack
+## 🛠️ Technology Stack
 
-| Layer | Technologies |
+| Category | Technologies |
 |---|---|
-| Frontend | React 18, TypeScript (strict), Vite, Tailwind CSS, Lucide icons |
-| Backend | Node.js, Express, TypeScript, Socket.IO, Zod, Pino, Helmet |
-| Data | PostgreSQL 16, Prisma ORM, indexed SQL aggregations, migrations |
-| Auth | bcrypt, JWT access tokens, rotating refresh tokens, RBAC |
-| AI | Gemini / OpenAI / OpenRouter / Groq, Serper web search, Wikipedia API, `pdf-parse` v2, custom PDF 1.4 & OOXML writers |
-| Testing & Quality | Jest, Supertest, socket.io-client, coverage, GitHub Actions, `npm audit` |
-| DevOps | Docker Compose, Dockerfiles, Render Blueprint, Vercel config, load-test harness |
+| Frontend | React 18, TypeScript (strict), Vite |
+| Styling | Tailwind CSS, Lucide icons |
+| Backend | Node.js, Express, TypeScript |
+| Database | PostgreSQL 16, Prisma ORM |
+| Real-Time | Socket.IO |
+| Authentication | JWT (access + rotating refresh), bcrypt |
+| Validation | Zod |
+| AI Integration | Gemini, OpenAI-compatible APIs, OpenRouter, Groq, Wikipedia |
+| Web Search | Serper-compatible API |
+| Documents | `pdf-parse` v2, custom zero-dependency PDF 1.4 & OOXML/ZIP writers |
+| Testing | Jest, Supertest, socket.io-client |
+| DevOps | Docker, Docker Compose, GitHub Actions |
+| Deployment | Vercel (web), Render (API + managed Postgres) |
+| Version Control | Git, GitHub |
 
 ---
 
-## 🚀 Quick Start
+## 📂 Project Structure
 
-> Requires **Node.js 20+** and **Docker Desktop** (for PostgreSQL).
+```text
+TeamFlow/
+├── apps/
+│   ├── api/                 # Express, Prisma schema & migrations, Socket.IO, AI, tests
+│   │   ├── prisma/          # schema.prisma, migrations/, seed.ts
+│   │   ├── src/
+│   │   │   ├── config/
+│   │   │   ├── middleware/
+│   │   │   ├── modules/     # ai, analytics, auth, chat, comments, files, notifications
+│   │   │   ├── realtime/    # events.ts, socket.ts
+│   │   │   ├── routes/
+│   │   │   └── utils/
+│   │   └── tests/           # 9 Jest/Supertest suites
+│   └── web/                 # React + Vite + Tailwind
+│       └── src/
+│           ├── components/  # AIAssistantModal, AISettingsModal, TaskModal, ...
+│           ├── context/     # AuthContext, SocketContext
+│           ├── lib/
+│           └── pages/       # Dashboard, Projects, Board, Analytics, Auth
+├── packages/
+│   └── shared/              # Shared Zod schemas & TypeScript DTOs
+├── assets/
+│   └── karne-siddhartha.png # Author portrait
+├── docs/                    # ARCHITECTURE, SECURITY, PERFORMANCE, AI, BLUEPRINT
+├── scripts/                 # load-test.mjs
+├── docker-compose.yml
+├── docker-compose.prod.yml
+├── render.yaml
+├── vercel.json
+├── .env.example
+├── .gitignore
+├── LICENSE
+├── package.json
+└── README.md
+```
 
-### Windows (PowerShell)
+---
 
-```powershell
-# 1. Install dependencies
+## ⚙️ Installation & Setup
+
+**Prerequisites:** Node.js 20+, npm, Git, Docker Desktop.
+
+### 1. Clone the Repository
+```bash
+git clone https://github.com/k-siddhartha-ai/teamflow.git
+cd teamflow
+```
+
+### 2. Install Dependencies
+```bash
 npm install
+```
 
-# 2. Start PostgreSQL
+### 3. Configure Environment Variables
+```bash
+cp .env.example .env          # macOS / Linux
+copy .env.example .env        # Windows PowerShell
+```
+
+The local development defaults in `.env.example` are ready to run. To enable live AI answers, add your key inside the in-app 🔑 Settings modal or set `AI_API_KEY` in `.env`.
+
+> **Security:** Never commit `.env`, `apps/api/.ai-runtime.json`, API keys, or production secrets. They are excluded by `.gitignore`.
+
+### 4. Start PostgreSQL
+```bash
 docker compose up -d
+```
 
-# 3. Environment (local dev defaults are already provided)
-copy .env.example .env
-
-# 4. Generate Prisma client, apply migrations, seed demo data
+### 5. Generate Prisma Client, Migrate & Seed
+```bash
 npm run db:generate
 npm run db:migrate
 npm run db:seed
-
-# 5. Start API (:4000) + Web (:5173) with hot reload
-npm run dev
 ```
 
-### macOS / Linux
-
+### 6. Start the Application
 ```bash
-npm install
-docker compose up -d
-cp .env.example .env
-npm run db:generate && npm run db:migrate && npm run db:seed
 npm run dev
 ```
 
-Open **http://localhost:5173** and sign in with a seeded demo account:
+Open **http://localhost:5173**. Seeded demo accounts:
 
 | Email | Password | Role |
 |---|---|---|
@@ -178,10 +257,7 @@ Open **http://localhost:5173** and sign in with a seeded demo account:
 | `alex@teamflow.dev` | `Password123!` | MEMBER |
 | `jordan@teamflow.dev` | `Password123!` | VIEWER |
 
-**Try this in two browser windows (different users):**
-1. Drag a task on the Kanban board — watch it move live in the other window.
-2. Open **Team Chat** → send a message, click 😊 to react, edit/delete your own message, add an emoji from the composer — watch everything sync instantly.
-3. Open **AI Assistant** → click the 🔑 key icon to add your Gemini key (optional; works offline without one) → ask for a summary, a 5-page PDF, a PPTX, an image, or upload a PDF and ask questions about it.
+**Try it in two browser windows with different users:** drag a task on the Kanban board; send a message in Team Chat, react with 👍, edit/delete your own message, insert an emoji from the composer; open the AI Assistant to request a PDF, PPTX, image, or upload a document and ask about it. Everything syncs live.
 
 ---
 
@@ -189,13 +265,13 @@ Open **http://localhost:5173** and sign in with a seeded demo account:
 
 | Command | Description |
 |---|---|
-| `npm run dev` | Start API + web with hot reload |
+| `npm run dev` | Start API (`:4000`) + Web (`:5173`) with hot reload |
 | `npm run build` | Build all workspaces |
-| `npm run typecheck` | Strict TypeScript check across shared, API, and web |
+| `npm run typecheck` | Strict TypeScript check across shared, API, web |
 | `npm run test` | Run all 9 Jest + Supertest suites (47 tests) |
-| `npm run test:coverage` | Run tests with coverage report |
+| `npm run test:coverage` | Tests with coverage report |
 | `npm run db:generate` | Generate Prisma client |
-| `npm run db:migrate` | Apply/create development migration |
+| `npm run db:migrate` | Apply/create dev migration |
 | `npm run db:seed` | Idempotent demo data seed |
 | `npm run db:studio` | Browse PostgreSQL visually |
 | `node scripts/load-test.mjs 120 12` | Reproducible p50/p95/p99 load test |
@@ -203,22 +279,39 @@ Open **http://localhost:5173** and sign in with a seeded demo account:
 
 ---
 
-## 🔌 API & Real-Time Events (highlights)
+## 🔌 API & Real-Time Events
 
-**REST** (`/api/v1`): `/auth/login`, `/auth/refresh`, `/auth/logout`, `/workspaces`, `/projects`, `/projects/:id/tasks`, `/projects/:id/messages`, `/projects/:id/analytics`, `/notifications`, `/ai/settings`, `/ai/chat`, `/ai/documents/:id`, `/ai/images/:id`
+**REST (`/api/v1`):** `/auth/login`, `/auth/refresh`, `/auth/logout`, `/workspaces`, `/projects`, `/projects/:id/tasks`, `/projects/:id/messages`, `/projects/:id/analytics`, `/notifications`, `/ai/settings`, `/ai/chat`, `/ai/documents/:id`, `/ai/images/:id`
 
-**Socket.IO** (authenticated): `project:join`, `task:created`, `task:updated`, `task:deleted`, `presence:update`, `typing:update`, `chat:message`, `chat:edit` → `chat:edited`, `chat:delete` → `chat:deleted`, `chat:react` → `chat:reaction`, `chat:sync`, `chat:read`, `ai:stream`, `ai:chunk`, `ai:done`
+**Socket.IO (JWT-authenticated):** `project:join`, `task:created`, `task:updated`, `task:deleted`, `presence:update`, `typing:update`, `chat:message`, `chat:edit` → `chat:edited`, `chat:delete` → `chat:deleted`, `chat:react` → `chat:reaction`, `chat:sync`, `chat:read`, `ai:stream`, `ai:chunk`, `ai:done`
 
 ---
 
-## 🌐 Deployment
+## 🧪 Testing & Code Quality
 
-**API + PostgreSQL on Render, Web on Vercel:**
-1. Deploy API + managed Postgres using [`render.yaml`](render.yaml) (Render Blueprint). Set `WEB_ORIGIN` to your Vercel URL; JWT secrets are auto-generated.
-2. Import the repository into Vercel — [`vercel.json`](vercel.json) is preconfigured. Set `VITE_API_URL` to your Render API origin so both REST and Socket.IO route correctly.
-3. Run `npm run db:seed` once against the production database.
+| Check | Result (measured locally) |
+|---|---|
+| `npm run typecheck` | ✅ Pass (strict TypeScript) |
+| `npm run test` | ✅ **47 / 47** passing across **9 suites** |
+| `npm run test:coverage` | ✅ **92%** line coverage |
+| `npm run build` | ✅ Pass |
+| `npm audit` | ✅ **0 vulnerabilities** |
+| Load test (`120` reqs, `12` workers) | ✅ **59 ms p95** |
 
-**Local production-like container stack:**
+Covers authentication & token rotation, RBAC, Kanban concurrency, real-time chat (edit/delete/reactions/reconnect sync), analytics, AI provider fallback, security headers, and health checks. Re-run the commands above to reproduce every number on your machine.
+
+---
+
+## 🚀 Deployment
+
+| Component | Platform | Config |
+|---|---|---|
+| Frontend | Vercel | `vercel.json` (`VITE_API_URL` → API origin) |
+| Backend | Render | `render.yaml` (`WEB_ORIGIN` → Vercel origin) |
+| Database | Managed PostgreSQL on Render | Prisma migrations + `npm run db:seed` |
+| Containers | Docker / Docker Compose | `apps/api/Dockerfile`, `docker-compose.prod.yml` |
+
+Local production-like stack:
 ```powershell
 # Stop `npm run dev` first (port 4000)
 docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
@@ -226,33 +319,44 @@ docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
 
 ---
 
-## ✅ Quality & Verification
+## 🗺️ Project Roadmap
 
-| Check | Result |
-|---|---|
-| `npm run typecheck` | ✅ Pass (strict TypeScript) |
-| `npm run test` | ✅ 47 / 47 passing across 9 suites |
-| Line coverage | ✅ 92% |
-| `npm run build` | ✅ Pass |
-| `npm audit` | ✅ 0 vulnerabilities |
-| Load test | ✅ 59 ms p95 with 12 concurrent workers (see `docs/PERFORMANCE.md`) |
-
-*Measurements taken locally on the author's machine; re-run the commands above on yours to reproduce.*
+- [x] Monorepo, Prisma schema, Docker Compose, CI, health check
+- [x] Authentication, JWT refresh rotation + reuse detection, RBAC
+- [x] Workspaces, projects, tasks, drag-and-drop Kanban (fractional indexing + optimistic concurrency)
+- [x] Real-time sync, presence, team chat
+- [x] Comments, @mentions, notifications, file sharing
+- [x] Analytics, indexes, caching, load testing
+- [x] Streaming AI copilot with tool calling, summaries & workload optimization
+- [x] AI images/thumbnails, PDF & PPTX generation, document Q&A, live web search
+- [x] Security hardening, 92% coverage, 0 audit vulnerabilities, `/metrics`
+- [x] Docker image, Render/Vercel configs, architecture & portfolio docs
+- [x] WhatsApp-grade chat: reactions, emoji picker, author-only edit/delete, reconnect snapshot sync
 
 ---
 
-## 🗺 Roadmap
+## 📸 Application Screenshots
 
-- [x] Step 0 — Monorepo, Prisma schema, Docker Compose, CI, health check
-- [x] Step 1 — Authentication, JWT refresh rotation + reuse detection, RBAC
-- [x] Step 2 — Projects, tasks, drag-and-drop Kanban (fractional indexing + optimistic concurrency)
-- [x] Step 3 — Real-time sync, presence, team chat
-- [x] Step 4 — Comments, @mentions, notifications, file sharing
-- [x] Step 5 — Analytics, indexes, caching, load testing
-- [x] Step 6 — Streaming AI copilot with tool calling, summaries & workload optimization
-- [x] Step 7 — Security hardening, 92% coverage, 0 audit vulnerabilities, `/metrics`
-- [x] Step 8 — Docker image, Render/Vercel configs, architecture & portfolio docs
-- [x] Step 9 — WhatsApp-grade chat upgrades: reactions, emoji picker, author-only edit/delete, reconnect snapshot sync
+Capture and add screenshots from your running app to make the project instantly tangible for recruiters:
+
+```text
+assets/dashboard.png      → Dashboard & projects
+assets/kanban.png         → Drag-and-drop Kanban board
+assets/chat.png           → WhatsApp-style chat with reactions
+assets/analytics.png      → Burndown, velocity & workload
+assets/ai-assistant.png   → Streaming copilot, PDF/PPTX/image generation
+```
+
+---
+
+## 💼 Engineering Highlights & Resume Bullets
+
+- Architected a multi-workspace collaboration platform with JWT refresh-token rotation, token-family reuse detection, and 4-level workspace/project RBAC.
+- Built a real-time Kanban board with fractional indexing and optimistic concurrency; server-authoritative neighbor resolution enables conflict-free concurrent reordering.
+- Implemented JWT-authenticated Socket.IO rooms with presence, live task propagation, @mention fan-out, and WhatsApp-grade team chat (reactions, emoji picker, author-only edit/delete, read receipts, reconnect snapshot reconciliation).
+- Designed indexed PostgreSQL aggregations and stampede-safe caching for burndown, velocity, and workload analytics; measured 59 ms p95 under 12 concurrent workers.
+- Built a streaming AI copilot over authenticated Socket.IO with a 4-tier provider strategy, live web search, uploaded document Q&A, AI image/thumbnail generation, and zero-dependency PDF/PPTX writers.
+- Achieved 92% line coverage across 47 tests with 0 dependency vulnerabilities; containerized with Docker and configured CI/CD for Render + Vercel.
 
 ---
 
@@ -266,27 +370,50 @@ docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
 
 ---
 
-## 💼 Resume Highlights — Karne Siddhartha
+## 👨‍💻 About the Developer
 
-- Architected a multi-workspace collaboration platform with JWT refresh-token rotation, token-family reuse detection, and 4-level workspace/project RBAC.
-- Built a real-time Kanban board with fractional indexing and optimistic concurrency; server-authoritative neighbor resolution in serializable transactions enables conflict-free concurrent reordering.
-- Implemented JWT-authenticated Socket.IO rooms with presence, live task propagation, @mention fan-out, and WhatsApp-grade team chat (reactions, author-only edit/delete, read receipts, reconnect snapshot reconciliation).
-- Designed indexed PostgreSQL aggregations and stampede-safe caching for burndown, velocity, and workload analytics; measured 59 ms p95 under 12 concurrent workers.
-- Built a streaming AI copilot over authenticated Socket.IO with a 4-tier provider strategy, live web search, PDF/document Q&A, AI image/thumbnail generation, and zero-dependency PDF/PPTX writers.
-- Achieved 92% line coverage across 47 tests with 0 dependency vulnerabilities; containerized with Docker and configured CI/CD for Render + Vercel.
+<div align="center">
+
+  <img src="assets/karne-siddhartha.png" alt="Karne Siddhartha - Software Developer and TeamFlow Creator" width="150" />
+
+  ### Karne Siddhartha
+
+  **AI & Machine Learning Engineer | Full-Stack Developer**
+
+  B.Tech Student · AIML
+
+  Passionate about Artificial Intelligence, Machine Learning, Full-Stack Development, Software Engineering, and building practical technology solutions used by real teams. Open to internships, full-time roles, and collaborative projects.
+
+  [![GitHub](https://img.shields.io/badge/GitHub-k--siddhartha--ai-181717?style=for-the-badge&logo=github)](https://github.com/k-siddhartha-ai)
+
+  [![LinkedIn](https://img.shields.io/badge/LinkedIn-Karne%20Siddhartha-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/karne-siddhartha-163bb1369/)
+
+  [![Portfolio](https://img.shields.io/badge/Portfolio-Visit-2563EB?style=for-the-badge&logo=googlechrome&logoColor=white)](https://k-siddhartha-ai.github.io/portfolio/)
+
+  [![Hugging Face](https://img.shields.io/badge/Hugging%20Face-Projects-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black)](https://huggingface.co/Siddhartha001)
+
+  [![Email](https://img.shields.io/badge/Email-Contact-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:karnesiddhartha04@gmail.com)
+
+</div>
 
 ---
 
 ## 📄 License
 
-MIT © 2026 **Karne Siddhartha**. See [LICENSE](LICENSE).
+This project is licensed under the **MIT License**. See [LICENSE](LICENSE) for details.
 
 ---
 
 <div align="center">
 
-**Built with care by Karne Siddhartha** · If you're a recruiter or engineer and want to discuss this project, reach out at `k.siddhartha.ai@gmail.com`.
+  ### Building Technology That Makes Teams More Productive.
 
-⭐ **Star this repo** if you found it useful — it helps this project reach more people worldwide.
+  **Designed and developed by Karne Siddhartha.**
+
+  If you are a developer, recruiter, engineering professional, or technology enthusiast, explore TeamFlow and connect with me.
+
+  ⭐ If you find this project interesting, consider starring the repository.
+
+  **Let's connect, collaborate and build something meaningful!**
 
 </div>
