@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/karne-siddhartha.png" alt="Karne Siddhartha — Full-Stack Software Engineer" width="160" height="160" />
+<img src="assets/karne-siddhartha.jpeg" alt="Karne Siddhartha — Full-Stack Software Engineer" width="160" height="160" />
 
 # TeamFlow
 
