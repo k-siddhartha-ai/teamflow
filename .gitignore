@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+apps/api/uploads/
+apps/api/.ai-runtime.json
+*.tsbuildinfo
+.env
+.env.local
+*.log
+.DS_Store
+.vscode/
+.idea/

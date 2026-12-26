@@ -1,0 +1,29 @@
+{
+  "name": "teamflow",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TeamFlow – AI-Powered Intelligent Project Management and Developer Collaboration Platform",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run build -w @teamflow/shared && concurrently -n api,web -c cyan,magenta \"npm run dev -w @teamflow/api\" \"npm run dev -w @teamflow/web\"",
+    "build": "npm run build -w @teamflow/shared && npm run build -w @teamflow/api && npm run build -w @teamflow/web",
+    "typecheck": "npm run build -w @teamflow/shared && npm run typecheck -w @teamflow/api && npm run typecheck -w @teamflow/web",
+    "lint": "npm run lint --workspaces --if-present",
+    "test": "npm run test -w @teamflow/api",
+    "test:coverage": "npm run test:coverage -w @teamflow/api",
+    "db:generate": "npm run db:generate -w @teamflow/api",
+    "db:migrate": "npm run db:migrate -w @teamflow/api",
+    "db:seed": "npm run db:seed -w @teamflow/api",
+    "db:studio": "npm run db:studio -w @teamflow/api"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.7.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
