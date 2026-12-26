@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/karne-siddhartha.png" alt="Karne Siddhartha" width="150" height="150" style="border-radius: 50%; object-fit: cover; box-shadow: 0 8px 24px rgba(15,23,42,.18);" />
+<img src="assets/karne-siddhartha.png" alt="Karne Siddhartha — Full-Stack Software Engineer" width="160" height="160" />
 
 # TeamFlow
 
