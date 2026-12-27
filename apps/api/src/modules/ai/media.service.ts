@@ -399,7 +399,7 @@ function cleanDocTitle(raw: string): string {
   return cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
 }
 
-function markdownToSections(
+export function markdownToSections(
   markdown: string,
   fallbackTitle = 'TeamFlow AI Document',
 ): { title: string; sections: Array<{ heading: string; lines: string[] }> } {
@@ -429,11 +429,13 @@ function markdownToSections(
 }
 
 function pdfEscape(text: string): string {
+  // PDF literal strings are wrapped per line, so parentheses must never span
+  // wrapped lines (an unmatched "(" or ")" corrupts the PDF for strict viewers).
   return text
     .replace(/[^\x20-\x7E]/g, (ch) => ({ '•': '-', '—': '-', '–': '-', '’': "'", '‘': "'", '“': '"', '”': '"' })[ch] ?? ' ')
+    .replace(/[()]/g, ' ')
     .replace(/\\/g, '\\\\')
-    .replace(/\(/g, '\\(')
-    .replace(/\)/g, '\\)');
+    .replace(/\s{2,}/g, ' ');
 }
 
 function wrapLine(text: string, maxChars: number): string[] {
@@ -451,7 +453,7 @@ function wrapLine(text: string, maxChars: number): string[] {
 }
 
 /** Minimal, zero-dependency PDF 1.4 writer (A4, Helvetica, wrapped text, multiple pages). */
-function renderPdf(
+export function renderPdf(
   filePath: string,
   title: string,
   sections: Array<{ heading: string; lines: string[] }>,
