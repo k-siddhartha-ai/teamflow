@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 880px; height: 880px; overflow: hidden; }
+  body { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif; }
+
+  .card {
+    position: relative;
+    width: 880px;
+    height: 880px;
+    overflow: hidden;
+    padding: 46px 48px;
+    background: linear-gradient(140deg, #0b1437 0%, #1e1b4b 48%, #4c1d95 100%);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+    background-size: 36px 36px;
+    mask-image: linear-gradient(180deg, rgba(0,0,0,.9), transparent 75%);
+  }
+
+  .glow {
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    right: -120px;
+    top: -150px;
+    background: radial-gradient(circle, rgba(167,139,250,.42), transparent 70%);
+    pointer-events: none;
+  }
+
+  .top {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 26px;
+  }
+
+  .author {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    color: #c4b5fd;
+  }
+
+  .pill {
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,.24);
+    background: rgba(255,255,255,.1);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #ede9fe;
+  }
+
+  .brand {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 12px;
+  }
+
+  .logo {
+    width: 76px;
+    height: 76px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+    box-shadow: 0 12px 30px rgba(109,40,217,.55), inset 0 1px 0 rgba(255,255,255,.35);
+    display: grid;
+    place-items: center;
+  }
+
+  .title {
+    font-size: 78px;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1;
+  }
+
+  .tagline {
+    position: relative;
+    font-size: 28px;
+    font-weight: 600;
+    color: #ddd6fe;
+    line-height: 1.32;
+    margin-bottom: 24px;
+  }
+
+  .tags {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 30px;
+  }
+
+  .tag {
+    padding: 9px 15px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.18);
+    font-size: 16px;
+    font-weight: 700;
+    color: #f5f3ff;
+  }
+
+  .frame {
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 2px solid rgba(255,255,255,.3);
+    background: #fff;
+    box-shadow: 0 24px 55px rgba(4, 8, 30, .55);
+    height: 410px;
+  }
+
+  .frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  .footer {
+    position: relative;
+    margin-top: auto;
+    padding-top: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 16px;
+    color: #c4b5fd;
+    border-top: 1px solid rgba(255,255,255,.16);
+  }
+
+  .footer strong { color: #fff; font-weight: 700; }
+</style>
+</head>
+<body>
+  <div class="card" id="card">
+    <div class="glow"></div>
+
+    <div class="top">
+      <span class="author">KARNE SIDDHARTHA</span>
+      <span class="pill">FEATURED PROJECT</span>
+    </div>
+
+    <div class="brand">
+      <span class="logo">
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="2"/>
+          <rect x="14" y="3" width="7" height="7" rx="2"/>
+          <rect x="3" y="14" width="7" height="7" rx="2"/>
+          <path d="M14 17.5h7M17.5 14v7"/>
+        </svg>
+      </span>
+      <span class="title">TeamFlow</span>
+    </div>
+
+    <p class="tagline">AI-Powered Project Management &amp;<br/>Real-Time Developer Collaboration</p>
+
+    <div class="tags">
+      <span class="tag">Kanban Board</span>
+      <span class="tag">Live Team Chat</span>
+      <span class="tag">AI Copilot</span>
+      <span class="tag">Analytics</span>
+      <span class="tag">Docker · CI/CD</span>
+    </div>
+
+    <div class="frame">
+      <img src="kanban.png" alt="TeamFlow Kanban board" />
+    </div>
+
+    <div class="footer">
+      <span>React · TypeScript · Node.js · PostgreSQL · Socket.IO</span>
+      <span><strong>github.com/k-siddhartha-ai/teamflow</strong></span>
+    </div>
+  </div>
+</body>
+</html>
