@@ -51,10 +51,11 @@ export function newFamilyId(): string {
   return randomUUID();
 }
 
-/** Short-lived signed URL token for inline <img> previews (presigned-URL pattern). */
+/** Signed URL token for inline previews and persisted AI/chat download links (presigned-URL pattern). */
 export function signAttachmentToken(attachmentId: string): string {
   return jwt.sign({ type: 'attachment', attachmentId }, env.JWT_ACCESS_SECRET, {
-    expiresIn: '10m',
+    // Persisted conversation history keeps these links; 10m expired before users could reopen old files.
+    expiresIn: '24h',
   });
 }
 

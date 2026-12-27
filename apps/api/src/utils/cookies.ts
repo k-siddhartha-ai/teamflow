@@ -4,12 +4,18 @@ import { ttlToMs } from './tokens';
 
 export const REFRESH_COOKIE = 'tf_refresh';
 
+const origins = env.WEB_ORIGIN.split(',').map((o) => o.trim());
+const crossSite =
+  env.NODE_ENV === 'production' ||
+  (env.NODE_ENV !== 'test' &&
+    origins.some((o) => !/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(o)));
+
 const baseOptions = {
   httpOnly: true,
-  // Split-domain production deploys (Vercel frontend + separate API host) need
-  // SameSite=None so the browser sends the refresh cookie on cross-site requests.
-  sameSite: (env.NODE_ENV === 'production' ? 'none' : 'lax') as 'none' | 'lax',
-  secure: env.NODE_ENV === 'production',
+  // Split-domain deploys (Vercel frontend + tunnel/Render API) need
+  // SameSite=None; Secure so browsers send the refresh cookie cross-site.
+  sameSite: (crossSite ? 'none' : 'lax') as 'none' | 'lax',
+  secure: crossSite,
   path: '/api/v1/auth',
 };
 

@@ -82,10 +82,20 @@ export async function apiRequest<T>(
 
 /** Downloads a protected file with the Bearer token and triggers a browser save/open. */
 export async function downloadAuthenticatedFile(url: string, filename: string) {
-  const res = await fetch(url, {
+  let res = await fetch(url, {
     credentials: 'include',
     headers: accessToken ? { Authorization: `Bearer ${accessToken}` } : {},
   });
+  if (res.status === 401) {
+    const session = await refreshSession();
+    if (session) {
+      accessToken = session.accessToken;
+      res = await fetch(url, {
+        credentials: 'include',
+        headers: { Authorization: `Bearer ${accessToken}` },
+      });
+    }
+  }
   if (!res.ok) throw new ApiError(res.status, 'DOWNLOAD_FAILED', 'Could not download file');
   const blob = await res.blob();
   const objectUrl = URL.createObjectURL(blob);
