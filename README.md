@@ -32,6 +32,8 @@
 ---
 
 > 🌐 **Live Demo:** [**https://teamflow-sepia.vercel.app**](https://teamflow-sepia.vercel.app) — sign in with `priya@teamflow.dev` / `Password123!` (or click a one-click demo role).
+>
+> ⚠️ **Demo availability (please read):** This is a **100% free deployment** — the React frontend is hosted on Vercel, and the Express + Socket.IO API is exposed through a **free Cloudflare Tunnel to the developer's local machine** (`localhost:4000`) backed by Docker PostgreSQL. **Sign-in works only while the local API, Docker database, and tunnel are running** (kept online during interviews and scheduled demos). If sign-in fails because the demo is offline, clone the repo and follow [Installation & Setup](#️-installation--setup) to run the full app locally in a few minutes — or [contact me](mailto:karnesiddhartha04@gmail.com) for a live walkthrough.
 
 ---
 
@@ -291,6 +293,8 @@ Open **http://localhost:5173** and sign in with a seeded demo account (or click 
 | `alex@teamflow.dev` | `Password123!` | MEMBER |
 | `jordan@teamflow.dev` | `Password123!` | VIEWER |
 
+> 💡 **Note:** `npm run test` is **optional** (automated verification only) — you do **not** need to run tests to sign in. Sign-in requires only Docker PostgreSQL running, migrations + seed applied once, and `npm run dev`.
+
 ---
 
 ## 🔌 API & Real-Time Events
@@ -335,7 +339,7 @@ npm audit
 
 ## 🚀 Deployment
 
-**🌐 Live Demo:** [**https://teamflow-sepia.vercel.app**](https://teamflow-sepia.vercel.app) — Vercel frontend connected to the API through a free Cloudflare Tunnel (`VITE_API_URL`) and local Docker PostgreSQL. Demo credentials are listed in [Installation & Setup](#️-installation--setup).
+**🌐 Live Demo:** [**https://teamflow-sepia.vercel.app**](https://teamflow-sepia.vercel.app) — Vercel frontend (`VITE_API_URL`) → free Cloudflare Tunnel → local API (`localhost:4000`) → Docker PostgreSQL. ⚠️ Requires the author's local Docker + `npm run dev` + tunnel to be running for sign-in; otherwise run locally using [Installation & Setup](#️-installation--setup). Demo credentials are listed there too.
 
 **Cloud Blueprint option (24/7):** `render.yaml` defines `teamflow-api` (Docker) + `teamflow-db` (managed PostgreSQL) for Render; set `VITE_API_URL` on Vercel and `WEB_ORIGIN` on Render.
 
