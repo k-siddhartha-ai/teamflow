@@ -31,6 +31,10 @@
 
 ---
 
+> 🌐 **Live Demo:** [**https://teamflow-sepia.vercel.app**](https://teamflow-sepia.vercel.app) — sign in with `priya@teamflow.dev` / `Password123!` (or click a one-click demo role).
+
+---
+
 ## 🌟 Overview
 
 **TeamFlow**, developed by **Karne Siddhartha**, is an AI-powered project management and real-time developer collaboration platform built to help individuals, development teams, and organizations plan projects, manage tasks, communicate effectively, and improve productivity.
