@@ -6,7 +6,9 @@ export const REFRESH_COOKIE = 'tf_refresh';
 
 const baseOptions = {
   httpOnly: true,
-  sameSite: 'lax' as const,
+  // Split-domain production deploys (Vercel frontend + separate API host) need
+  // SameSite=None so the browser sends the refresh cookie on cross-site requests.
+  sameSite: (env.NODE_ENV === 'production' ? 'none' : 'lax') as 'none' | 'lax',
   secure: env.NODE_ENV === 'production',
   path: '/api/v1/auth',
 };
