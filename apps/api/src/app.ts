@@ -108,9 +108,34 @@ export function createApp() {
   app.get(
     '/api/v1/ai/documents/:documentId',
     asyncHandler(async (req, res) => {
-      verifyAttachmentToken(String(req.query.token ?? ''), req.params.documentId);
       const doc = await prisma.aiGeneratedDocument.findUnique({ where: { id: req.params.documentId } });
       if (!doc) throw new AppError(404, 'DOCUMENT_NOT_FOUND', 'Generated document not found');
+
+      // Persisted conversation history keeps the original signed URL. When that URL
+      // expires, allow an authenticated project member (Bearer header sent by the
+      // frontend download helper) to re-authorize the same document without re-signing.
+      let authorized = false;
+      try {
+        verifyAttachmentToken(String(req.query.token ?? ''), doc.id);
+        authorized = true;
+      } catch {
+        const authHeader = req.header('authorization');
+        if (authHeader?.startsWith('Bearer ')) {
+          try {
+            const { verifyAccessToken } = await import('./utils/tokens');
+            const user = verifyAccessToken(authHeader.slice(7));
+            const member = await prisma.projectMember.findUnique({
+              where: { projectId_userId: { projectId: doc.projectId, userId: user.sub } },
+            });
+            authorized = Boolean(member) || doc.userId === user.sub;
+          } catch {
+            authorized = false;
+          }
+        }
+      }
+      if (!authorized) {
+        throw new AppError(401, 'INVALID_ATTACHMENT_TOKEN', 'This file preview link is invalid or expired');
+      }
       const { resolveGeneratedDocumentPath } = await import('./modules/ai/media.service');
       const filePath = resolveGeneratedDocumentPath(doc.storageKey);
       if (!fs.existsSync(filePath)) throw new AppError(404, 'FILE_MISSING', 'Document file missing');
