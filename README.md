@@ -284,9 +284,12 @@ npm run dev
 
 Open **http://localhost:5173** and sign in with a seeded demo account (or click a one-click role button on the sign-in screen):
 
-```text
-http://localhost:5173
-```
+| Email | Password | Role |
+|---|---|---|
+| `priya@teamflow.dev` | `Password123!` | OWNER |
+| `sam@teamflow.dev` | `Password123!` | ADMIN |
+| `alex@teamflow.dev` | `Password123!` | MEMBER |
+| `jordan@teamflow.dev` | `Password123!` | VIEWER |
 
 ---
 
@@ -332,11 +335,15 @@ npm audit
 
 ## 🚀 Deployment
 
+**🌐 Live Demo:** [**https://teamflow-sepia.vercel.app**](https://teamflow-sepia.vercel.app) — Vercel frontend connected to the API through a free Cloudflare Tunnel (`VITE_API_URL`) and local Docker PostgreSQL. Demo credentials are listed in [Installation & Setup](#️-installation--setup).
+
+**Cloud Blueprint option (24/7):** `render.yaml` defines `teamflow-api` (Docker) + `teamflow-db` (managed PostgreSQL) for Render; set `VITE_API_URL` on Vercel and `WEB_ORIGIN` on Render.
+
 | Component | Platform | Config |
 |---|---|---|
 | Frontend | Vercel | `vercel.json` (`VITE_API_URL` → API origin) |
-| Backend | Render | `render.yaml` (`WEB_ORIGIN` → Vercel origin) |
-| Database | Managed PostgreSQL on Render | Prisma migrations + `npm run db:seed` |
+| Backend | Cloudflare Tunnel → local API (live demo) / Render (`render.yaml`) | JWT auth, Socket.IO rooms |
+| Database | Docker PostgreSQL (live demo) / Managed PostgreSQL on Render | Prisma migrations + `npm run db:seed` |
 | Containers | Docker / Docker Compose | `apps/api/Dockerfile`, `docker-compose.prod.yml` |
 
 Local production-like stack:
