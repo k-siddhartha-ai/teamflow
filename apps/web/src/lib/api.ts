@@ -80,9 +80,15 @@ export async function apiRequest<T>(
   return parseResponse<T>(res);
 }
 
+/** Turns API-relative paths (/api/v1/...) into absolute URLs on the deployed API origin. */
+export function absoluteApiUrl(url: string): string {
+  return url.startsWith('http://') || url.startsWith('https://') ? url : `${API_ORIGIN}${url}`;
+}
+
 /** Downloads a protected file with the Bearer token and triggers a browser save/open. */
 export async function downloadAuthenticatedFile(url: string, filename: string) {
-  let res = await fetch(url, {
+  const fullUrl = absoluteApiUrl(url);
+  let res = await fetch(fullUrl, {
     credentials: 'include',
     headers: accessToken ? { Authorization: `Bearer ${accessToken}` } : {},
   });
@@ -90,7 +96,7 @@ export async function downloadAuthenticatedFile(url: string, filename: string) {
     const session = await refreshSession();
     if (session) {
       accessToken = session.accessToken;
-      res = await fetch(url, {
+      res = await fetch(fullUrl, {
         credentials: 'include',
         headers: { Authorization: `Bearer ${accessToken}` },
       });

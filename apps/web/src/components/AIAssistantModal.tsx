@@ -16,7 +16,7 @@ import {
 } from 'lucide-react';
 import { useSocket } from '../context/SocketContext';
 import AISettingsModal from './AISettingsModal';
-import { API_ORIGIN, ApiError, apiRequest, downloadAuthenticatedFile, getAccessToken } from '../lib/api';
+import { API_ORIGIN, ApiError, absoluteApiUrl, apiRequest, downloadAuthenticatedFile, getAccessToken } from '../lib/api';
 
 interface CopilotMessage {
   id: string;
@@ -426,7 +426,7 @@ export default function AIAssistantModal({
                         {message.image && (
                           <div className="mt-3 overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
                             <img
-                              src={message.image.previewUrl}
+                              src={absoluteApiUrl(message.image.previewUrl)}
                               alt={message.image.prompt}
                               className="w-full max-h-72 object-contain"
                             />

@@ -31,6 +31,8 @@ export function createApp() {
       frameguard: { action: 'deny' },
       referrerPolicy: { policy: 'no-referrer' },
       hsts: { maxAge: 31_536_000, includeSubDomains: true },
+      // Split-domain deploys load signed images cross-origin from the API host.
+      crossOriginResourcePolicy: { policy: 'cross-origin' },
     }),
   );
   app.use(

@@ -49,7 +49,7 @@ import AppHeader from '../components/AppHeader';
 import TaskModal from '../components/TaskModal';
 import { useAuth } from '../context/AuthContext';
 import { useSocket } from '../context/SocketContext';
-import { API_ORIGIN, ApiError, apiRequest, downloadAuthenticatedFile, getAccessToken } from '../lib/api';
+import { API_ORIGIN, ApiError, absoluteApiUrl, apiRequest, downloadAuthenticatedFile, getAccessToken } from '../lib/api';
 
 const STATUS_META: Record<TaskStatus, { label: string; dot: string; accent: string; bg: string }> = {
   TODO: { label: 'To Do', dot: 'bg-slate-400', accent: 'bg-slate-400', bg: 'bg-slate-100/70' },
@@ -992,7 +992,7 @@ export default function BoardPage() {
                                           title={`Download ${file.filename}`}
                                         >
                                           <img
-                                            src={file.previewUrl ?? file.url}
+                                            src={absoluteApiUrl(file.previewUrl ?? file.url)}
                                             alt={file.filename}
                                             className="max-h-44 max-w-[220px] object-cover"
                                           />
