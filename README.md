@@ -27,11 +27,6 @@
   ![Socket.IO](https://img.shields.io/badge/Socket.IO-Realtime-010101?style=for-the-badge&logo=socketdotio&logoColor=white)
   ![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 
-  [![Tests](https://img.shields.io/badge/Tests-47%20passing-2563EB?style=for-the-badge&logo=jest&logoColor=white)](#testing--code-quality)
-  [![Coverage](https://img.shields.io/badge/Coverage-92%25-0891B2?style=for-the-badge)](#testing--code-quality)
-  [![Audit](https://img.shields.io/badge/npm%20audit-0%20vulnerabilities-16A34A?style=for-the-badge)](#testing--code-quality)
-  [![License: MIT](https://img.shields.io/badge/License-MIT-64748B?style=for-the-badge)](LICENSE)
-
 </div>
 
 ---
@@ -78,6 +73,7 @@ From interactive drag-and-drop Kanban boards and WhatsApp-grade team chat to pro
 ## ✨ Core Features
 
 ### 1. Authentication & Role-Based Access Control
+
 - Secure registration and login with bcrypt password hashing.
 - Short-lived JWT access tokens + **rotating refresh tokens in HttpOnly cookies** with token-family reuse detection.
 - Four workspace roles: `OWNER`, `ADMIN`, `MEMBER`, `VIEWER` — enforced on both REST endpoints and Socket.IO rooms.
@@ -130,6 +126,8 @@ Connect Google Gemini, OpenAI-compatible APIs, OpenRouter, or Groq at runtime vi
 
 ## 🏗️ System Architecture
 
+TeamFlow follows a modular full-stack architecture.
+
 ```mermaid
 flowchart TD
     A[React + Vite Frontend] --> B[Express REST API]
@@ -165,14 +163,16 @@ For full tradeoffs and interview Q&A, see [`docs/ARCHITECTURE.md`](docs/ARCHITEC
 
 | Category | Technologies |
 |---|---|
-| Frontend | React 18, TypeScript (strict), Vite |
-| Styling | Tailwind CSS, Lucide icons |
-| Backend | Node.js, Express, TypeScript |
-| Database | PostgreSQL 16, Prisma ORM |
-| Real-Time | Socket.IO |
-| Authentication | JWT (access + rotating refresh), bcrypt |
+| Frontend | React, TypeScript, Vite |
+| Styling | Tailwind CSS |
+| Backend | Node.js, Express.js |
+| Programming Languages | TypeScript, JavaScript |
+| Database | PostgreSQL |
+| ORM | Prisma |
+| Real-Time Communication | Socket.IO |
+| Authentication | JWT, bcrypt |
 | Validation | Zod |
-| AI Integration | Gemini, OpenAI-compatible APIs, OpenRouter, Groq, Wikipedia |
+| AI Integration | Gemini, OpenAI-compatible APIs, OpenRouter, Groq |
 | Web Search | Serper-compatible API |
 | Documents | `pdf-parse` v2, zero-dependency PDF 1.4 & OOXML/ZIP writers |
 | Testing | Jest, Supertest, socket.io-client |
@@ -187,8 +187,7 @@ For full tradeoffs and interview Q&A, see [`docs/ARCHITECTURE.md`](docs/ARCHITEC
 ```text
 TeamFlow/
 ├── apps/
-│   ├── api/                 # Express, Prisma schema & migrations, Socket.IO, AI, tests
-│   │   ├── prisma/          # schema.prisma, migrations/, seed.ts
+│   ├── api/
 │   │   ├── src/
 │   │   │   ├── config/      # env, logger
 │   │   │   ├── middleware/  # auth, rbac, security, rate limiting, metrics
@@ -209,9 +208,6 @@ TeamFlow/
 ├── docs/                    # ARCHITECTURE, SECURITY, PERFORMANCE, AI, BLUEPRINT
 ├── scripts/                 # load-test.mjs
 ├── docker-compose.yml
-├── docker-compose.prod.yml
-├── render.yaml
-├── vercel.json
 ├── .env.example
 ├── .gitignore
 ├── LICENSE
@@ -230,20 +226,22 @@ TeamFlow/
 - Docker Desktop (for PostgreSQL)
 
 ### 1. Clone the Repository
+
 ```bash
 git clone https://github.com/k-siddhartha-ai/teamflow.git
 cd teamflow
 ```
 
 ### 2. Install Dependencies
+
 ```bash
 npm install
 ```
 
 ### 3. Configure Environment Variables
+
 ```bash
-cp .env.example .env          # macOS / Linux
-copy .env.example .env        # Windows PowerShell
+cp .env.example .env
 ```
 
 Local development defaults in `.env.example` are ready to use. To enable live AI responses, add your key in the in-app 🔑 Settings modal or set `AI_API_KEY` in `.env`.
@@ -251,48 +249,56 @@ Local development defaults in `.env.example` are ready to use. To enable live AI
 > **Security:** Never commit `.env`, `apps/api/.ai-runtime.json`, API keys, passwords, or production secrets. They are excluded by `.gitignore`.
 
 ### 4. Start PostgreSQL
+
 ```bash
 docker compose up -d
 ```
 
-### 5. Generate Prisma Client, Migrate & Seed
+### 5. Generate Prisma Client
+
 ```bash
 npm run db:generate
+```
+
+### 6. Apply Database Migrations
+
+```bash
 npm run db:migrate
+```
+
+### 7. Seed Demo Data
+
+```bash
 npm run db:seed
 ```
 
-### 6. Start the Application
+### 8. Start the Application
+
 ```bash
 npm run dev
 ```
 
 Open **http://localhost:5173** and sign in with a seeded demo account (or click a one-click role button on the sign-in screen):
 
-| Email | Password | Role |
-|---|---|---|
-| `priya@teamflow.dev` | `Password123!` | OWNER |
-| `sam@teamflow.dev` | `Password123!` | ADMIN |
-| `alex@teamflow.dev` | `Password123!` | MEMBER |
-| `jordan@teamflow.dev` | `Password123!` | VIEWER |
+```text
+http://localhost:5173
+```
 
 ---
 
-## 📜 Commands
+## 🔌 API Overview
 
-| Command | Description |
+| Module | Responsibilities |
 |---|---|
-| `npm run dev` | Start API (`:4000`) + Web (`:5173`) with hot reload |
-| `npm run build` | Build all workspaces |
-| `npm run typecheck` | Strict TypeScript check across shared, API, web |
-| `npm run test` | Run all 9 Jest + Supertest suites (47 tests) |
-| `npm run test:coverage` | Tests with coverage report |
-| `npm run db:generate` | Generate Prisma client |
-| `npm run db:migrate` | Apply/create dev migration |
-| `npm run db:seed` | Idempotent demo data seed |
-| `npm run db:studio` | Browse PostgreSQL visually |
-| `node scripts/load-test.mjs 120 12` | Reproducible p50/p95/p99 load test |
-| `npm audit` | Dependency vulnerability scan |
+| Authentication | Registration, login, refresh and logout |
+| Workspaces | Workspace creation and management |
+| Projects | Project management |
+| Tasks | Task creation, assignment and updates |
+| Messages | Team communication |
+| Notifications | User notifications |
+| Analytics | Project and team insights |
+| AI Assistant | AI-powered assistance |
+| Documents | Document generation and management |
 
 ---
 
@@ -315,33 +321,45 @@ Open **http://localhost:5173** and sign in with a seeded demo account (or click 
 
 ## 🧪 Testing & Code Quality
 
-| Check | Result (measured locally) |
-|---|---|
-| `npm run typecheck` | ✅ Pass (strict TypeScript) |
-| `npm run test` | ✅ **47 / 47** passing across **9 suites** |
-| `npm run test:coverage` | ✅ **92%** line coverage |
-| `npm run build` | ✅ Pass |
-| `npm audit` | ✅ **0 vulnerabilities** |
-| Load test (`120` reqs, `12` workers) | ✅ **59 ms p95** |
+TeamFlow emphasizes maintainable and reliable software engineering.
 
-Covers authentication & token rotation, RBAC, Kanban concurrency, real-time chat (edit/delete/reactions/reconnect sync), analytics, AI provider fallback, security headers, and health checks. Re-run the commands above to reproduce every number on your machine.
+Quality checks include:
+
+- Unit testing.
+- Integration testing.
+- API testing.
+- Real-time communication testing.
+- TypeScript type checking.
+- Production build verification.
+- Dependency security auditing.
+
+Run the available checks:
+
+```bash
+npm run typecheck
+npm run test
+npm run test:coverage
+npm run build
+npm audit
+```
+
+Publish actual test counts, coverage percentages and performance measurements only after verifying them against the current codebase.
 
 ---
 
 ## 🚀 Deployment
 
-| Component | Platform | Config |
-|---|---|---|
-| Frontend | Vercel | `vercel.json` (`VITE_API_URL` → API origin) |
-| Backend | Render | `render.yaml` (`WEB_ORIGIN` → Vercel origin) |
-| Database | Managed PostgreSQL on Render | Prisma migrations + `npm run db:seed` |
-| Containers | Docker / Docker Compose | `apps/api/Dockerfile`, `docker-compose.prod.yml` |
+| Component | Platform |
+|---|---|
+| Frontend | Vercel |
+| Backend | Render |
+| Database | Managed PostgreSQL |
+| Source Code | GitHub |
+| Containerization | Docker |
 
-Local production-like stack:
-```powershell
-# Stop `npm run dev` first (port 4000)
-docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
-```
+Deployment documentation covers environment configuration, database migrations, production builds, CORS, API deployment and WebSocket configuration.
+
+**Live Demo:** Add your deployed TeamFlow URL here.
 
 ---
 
@@ -395,24 +413,21 @@ docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
 
 ---
 
-## 💼 Engineering Highlights & Resume Bullets
+## 💼 Engineering Highlights
 
-- Architected a multi-workspace collaboration platform with JWT refresh-token rotation, token-family reuse detection, and 4-level workspace/project RBAC.
-- Built a real-time Kanban board with fractional indexing and optimistic concurrency; server-authoritative neighbor resolution enables conflict-free concurrent reordering.
-- Implemented JWT-authenticated Socket.IO rooms with presence, live task propagation, @mention fan-out, and WhatsApp-grade team chat (reactions, emoji picker, author-only edit/delete, read receipts, reconnect snapshot reconciliation).
-- Designed indexed PostgreSQL aggregations and stampede-safe caching for burndown, velocity, and workload analytics; measured 59 ms p95 under 12 concurrent workers.
-- Built a streaming AI copilot over authenticated Socket.IO with a 4-tier provider strategy, live web search, uploaded document Q&A, AI image/thumbnail generation, and zero-dependency PDF/PPTX writers.
-- Achieved 92% line coverage across 47 tests with 0 dependency vulnerabilities; containerized with Docker and configured CI/CD for Render + Vercel.
+TeamFlow demonstrates practical full-stack engineering concepts:
 
----
-
-## 📚 Documentation
-
-- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — system design, tradeoffs, scaling path, interview Q&A
-- [`docs/TEAMFLOW_BLUEPRINT.md`](docs/TEAMFLOW_BLUEPRINT.md) — roadmap & portfolio strategy
-- [`docs/PERFORMANCE.md`](docs/PERFORMANCE.md) — indexes, `EXPLAIN ANALYZE`, measured load test
-- [`docs/SECURITY.md`](docs/SECURITY.md) — controls & threat model
-- [`docs/AI.md`](docs/AI.md) — AI provider design, guardrails, eval harness
+- Designing and implementing RESTful APIs.
+- Building modular applications using React and Node.js.
+- Managing relational data using PostgreSQL and Prisma.
+- Implementing authentication and role-based authorization.
+- Building real-time systems using Socket.IO.
+- Integrating external AI providers.
+- Working with asynchronous operations and event-driven communication.
+- Designing interactive analytics dashboards.
+- Implementing automated testing.
+- Containerizing applications using Docker.
+- Preparing applications for cloud deployment.
 
 ---
 
@@ -448,7 +463,9 @@ docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
 
 ## 📄 License
 
-This project is licensed under the **MIT License**. See [LICENSE](LICENSE) for details.
+This project is licensed under the **MIT License**.
+
+See [LICENSE](LICENSE) for details.
 
 ---
 
