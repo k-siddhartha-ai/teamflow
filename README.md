@@ -2,7 +2,7 @@
 
 <div align="center">
 
-  <img src="assets/karne-siddhartha.png" alt="Karne Siddhartha - AI and Full Stack Developer, Creator of TeamFlow" width="160" height="160" />
+  <img src="assets/karne-siddhartha.png" alt="Karne Siddhartha - AI and Full Stack Developer, Creator of TeamFlow" width="180" height="180" />
 
   <h2>TEAMFLOW</h2>
 
@@ -38,32 +38,40 @@
 
 ## 🌟 Overview
 
-**TeamFlow** is an AI-powered project management and real-time developer collaboration platform built by **Karne Siddhartha** to help individuals, development teams, and organizations plan projects, manage tasks, communicate effectively, and improve productivity.
+**TeamFlow**, developed by **Karne Siddhartha**, is an AI-powered project management and real-time developer collaboration platform built to help individuals, development teams, and organizations plan projects, manage tasks, communicate effectively, and improve productivity.
 
-Modern engineering teams juggle disconnected tools for project tracking, chat, file sharing, analytics, and AI assistance. TeamFlow unifies all of them in one secure, real-time workspace.
+Modern engineering teams juggle disconnected tools for project tracking, chat, file sharing, analytics, and AI assistance. TeamFlow unifies these capabilities in one secure, real-time workspace.
 
-From interactive drag-and-drop Kanban boards and WhatsApp-grade team chat to burndown/velocity analytics and a streaming AI copilot that generates PDFs, slide decks, images, and answers from your uploaded documents — TeamFlow covers the complete project lifecycle.
+From interactive drag-and-drop Kanban boards and WhatsApp-grade team chat to project analytics and an AI copilot that generates documents, presentations, images, and answers questions about uploaded documents, TeamFlow covers the complete project lifecycle.
 
-**The vision:** an intelligent collaboration workspace where project management, communication, analytics, and AI assistance work together seamlessly — with production-grade engineering behind every layer.
+**The vision:** An intelligent collaboration workspace where project management, communication, analytics, and AI assistance work together seamlessly — backed by production-grade engineering practices.
+
+---
+
+## 📸 Live Proof — Real Application Screenshots
+
+> Captured directly from the running TeamFlow application — **no mockups, no designs, real working software**.
+
+### Full workspace: Kanban board + WhatsApp-style team chat
+
+![TeamFlow live Kanban board and real-time chat with reactions, edited and deleted messages](assets/board-and-chat.png)
 
 ---
 
 ## 🎯 What Makes TeamFlow Different?
 
-Most portfolio apps stop at CRUD. TeamFlow solves the real engineering problems that appear in collaborative products and proves each one with tests and measurements.
-
-| Area | TeamFlow Solution | Engineering Proof |
+| Area | TeamFlow Solution | Engineering Focus |
 |---|---|---|
-| Project Management | Multi-workspace projects, tasks, priorities, assignees, comments, attachments | Shared Zod DTOs, Prisma transactions |
-| Task Organization | Drag-and-drop Kanban with **fractional indexing** + `version` optimistic concurrency (`409` on conflict) | Single-row reorder writes; serializable neighbor resolution |
-| Real-Time Collaboration | Socket.IO rooms, presence, typing indicators, read receipts, @mention fan-out | JWT-authenticated rooms, integration-tested |
-| WhatsApp-Grade Chat | Author-only edit/delete (soft delete), emoji reactions + picker, file/image sharing, **`chat:sync` snapshot on reconnect** | No stale deleted messages after disconnect/reload |
-| Access Management | 4-level RBAC (`OWNER > ADMIN > MEMBER > VIEWER`) enforced on REST and sockets | Auth & security test suites |
-| AI Productivity | Streaming ChatGPT/Perplexity-style copilot with a **4-tier provider strategy**, tool calling, cancellation, persisted conversations | Works even with no API key; honest offline mode |
-| Document Generation | Zero-dependency **PDF 1.4** and **OOXML/ZIP `.pptx` writers**, Markdown export, AI images & 16:9 thumbnails | Signed preview/download URLs |
-| Knowledge Assistance | Uploaded PDF/DOC/TXT/CSV/JSON Q&A (`pdf-parse` v2) + live web search (Serper-compatible) | Document-context isolation + relevance guards |
-| Analytics | Burndown, weekly velocity, status distribution, cycle time, workload | Indexed SQL aggregations + stampede-safe cache |
-| Scalability & Reliability | Modular monorepo, Docker, CI, `/health`, `/metrics` | 59 ms p95 under 12 concurrent workers |
+| Project Management | Multi-workspace projects, tasks, priorities, assignees and comments | Modular architecture and database transactions |
+| Task Organization | Drag-and-drop Kanban with **fractional indexing** and `version` optimistic concurrency (`409` on conflict) | Conflict-free concurrent updates |
+| Real-Time Collaboration | Socket.IO rooms, presence, typing indicators and read receipts | Event-driven communication |
+| Team Chat | Author-only message editing and soft deletion, emoji reactions + picker, file sharing, **`chat:sync` on reconnect** | Reliable cross-client synchronization |
+| Access Management | Four-level RBAC: OWNER, ADMIN, MEMBER, VIEWER | Secure authorization on REST + sockets |
+| AI Productivity | Streaming AI copilot, tool calling, 4-tier provider strategy, project assistance | Provider-independent integration |
+| Document Generation | Zero-dependency PDF 1.4, PPTX (OOXML/ZIP) and Markdown generation; AI images & thumbnails | File processing and generation |
+| Knowledge Assistance | Uploaded PDF/DOC/TXT/CSV/JSON Q&A + Serper-compatible live web search | Contextual information retrieval |
+| Analytics | Burndown, velocity, cycle time and workload | Indexed PostgreSQL queries + stampede-safe cache |
+| Reliability | Docker, 47 automated tests, 92% coverage, `/health` and `/metrics` | Maintainability and deployment readiness |
 
 ---
 
@@ -71,51 +79,50 @@ Most portfolio apps stop at CRUD. TeamFlow solves the real engineering problems 
 
 ### 1. Authentication & Role-Based Access Control
 - Secure registration and login with bcrypt password hashing.
-- Short-lived JWT access tokens + **rotating refresh tokens in HttpOnly cookies** with token-family reuse detection and revocation.
-- Four workspace roles: `OWNER`, `ADMIN`, `MEMBER`, `VIEWER` — enforced on REST routes and Socket.IO rooms.
-- Zod validation on every input, consistent error envelope, request IDs.
+- Short-lived JWT access tokens + **rotating refresh tokens in HttpOnly cookies** with token-family reuse detection.
+- Four workspace roles: `OWNER`, `ADMIN`, `MEMBER`, `VIEWER` — enforced on both REST endpoints and Socket.IO rooms.
+- Zod request validation and one-click role demo sign-in.
 
 ### 2. Intelligent Project Management
-- Create multiple workspaces, projects, and development tasks.
-- Assign tasks, set deadlines, priorities, and statuses; track full activity history.
-- Task modal with descriptions, comments, `@mentions`, and MIME-validated attachments.
-- Interactive drag-and-drop Kanban board backed by fractional indexing and optimistic concurrency so concurrent edits never silently overwrite each other.
+- Multiple workspaces, projects, and development tasks.
+- Task assignments, priorities, deadlines, statuses, story points, activity history.
+- Task descriptions, comments, `@mentions`, and MIME-validated attachments.
+- Interactive drag-and-drop Kanban board with fractional indexing and optimistic concurrency control.
 
 ### 3. Real-Time Team Collaboration (WhatsApp-Grade)
 - JWT-authenticated Socket.IO project rooms.
-- Instant task create/update/delete/move propagation and online/offline presence avatars.
-- Animated per-user typing indicators and ✓✓ read receipts.
-- Persistent team chat with image & file sharing.
-- **Emoji reactions** (`👍 ❤️ 😂 🎉` quick bar + 12-emoji picker) with reaction pills, counts, and who-reacted tooltips.
+- Instant task updates, online/offline presence avatars, live typing indicators, ✓✓ read receipts.
+- Persistent team messaging with image & file sharing.
+- **Emoji reactions** (`👍 ❤️ 😂 🎉` quick bar + 12-emoji picker) with reaction chips, counts, and who-reacted tooltips.
 - **Emoji picker in the composer** for inserting symbols into messages.
-- **Author-only Edit** (`(edited)` label) and **author-only Delete** (`🚫 This message was deleted`) — server-enforced.
-- **`chat:sync` authoritative snapshot on join/reconnect** so edits, reactions, and deletions always reconcile across screens.
+- **Author-only Edit** (`edited` label) and **author-only Delete** (`🚫 This message was deleted`) — enforced server-side.
+- **`chat:sync` authoritative snapshot on join/reconnect** so no client keeps stale state after disconnects or hot reloads.
 
 ### 4. AI-Powered Assistant
-Google Gemini, OpenAI-compatible APIs, OpenRouter, and Groq — connect any provider at runtime through the 🔑 **Settings modal** (no restart, keys never committed to Git).
+Connect Google Gemini, OpenAI-compatible APIs, OpenRouter, or Groq at runtime via the 🔑 **Settings modal** — no restart required, keys never committed to Git.
 
-- Streaming responses over authenticated Socket.IO with stop/cancel and persisted conversation history.
+- Streaming ChatGPT/Perplexity-style responses over authenticated Socket.IO with stop/cancel and persisted conversation history.
 - **4-tier provider strategy:** configured LLM → structured knowledge + relevance-guarded Wikipedia lookup → free no-key streaming LLM → honest offline engine.
-- Executable project tools: create task, rebalance workload, send summary to chat.
-- Project summaries, task descriptions (exact requested line counts, unique per task, no prompt echo), planning assistance, and workload optimization.
+- Executable project tools: create task, rebalance workload, send summary to team chat.
+- Project summaries, unique per-task descriptions with exact line counts (no prompt echo), planning assistance, and workload optimization.
 
 ### 5. AI Document & Content Generation
 - Generate **PDF documents**, **PowerPoint presentations (.pptx)**, and **Markdown** files.
-- Generate AI **images and 16:9 thumbnails** (embedded into slides when requested).
+- Generate AI **images and 16:9 thumbnails** (embeddable into slides).
 - Upload **PDF, DOC, TXT, CSV, JSON** files and ask contextual questions about their contents.
 - Signed preview & download URLs for generated deliverables.
 
 ### 6. Live Web Search Integration
 - **Implemented** Serper-compatible live web search (`SEARCH_API_URL` / `SEARCH_API_KEY`) configurable in the in-app Settings modal.
-- Relevance-guarded retrieval so current facts, news, and prices are grounded in live results rather than hallucinated.
+- Relevance-guarded retrieval so current facts and news are grounded in live results rather than hallucinated.
 
 ### 7. Analytics Dashboard
-- Project progress and task status distribution.
-- Burndown chart, weekly velocity, cycle-time analysis, and per-member workload.
-- Indexed parallel SQL aggregations with stampede-safe caching.
+- Completion rate, story points done, avg cycle time, team workload.
+- Burndown chart, weekly velocity, status distribution, workload by assignee.
+- Indexed parallel SQL aggregations with a 15s stampede-safe cache (`CACHE HIT` badge visible in UI).
 
 ### 8. Security & Reliability
-- bcrypt hashing, JWT rotation, RBAC, Zod validation, rate limiting.
+- bcrypt hashing, JWT rotation + reuse detection, 4-level RBAC, Zod validation, rate limiting.
 - Helmet secure headers, CORS/Origin allowlist, UUID + MIME-validated uploads.
 - Structured Pino logging, request IDs, `/health`, `/metrics`, GitHub Actions CI.
 
@@ -127,21 +134,30 @@ Google Gemini, OpenAI-compatible APIs, OpenRouter, and Groq — connect any prov
 flowchart TD
     A[React + Vite Frontend] --> B[Express REST API]
     A <--> C[Authenticated Socket.IO]
-    B --> D[Auth / JWT Rotation / RBAC]
-    B --> E[Projects / Tasks / Kanban / Analytics]
-    B --> F[AI Copilot + Document Writers]
-    C --> G[Rooms / Presence / Chat / AI Stream]
+
+    B --> D[Authentication and RBAC]
+    B --> E[Project Management]
+    B --> F[AI Integration]
+
+    C --> G[Real-Time Collaboration]
+
     D --> H[(PostgreSQL + Prisma)]
     E --> H
     G --> H
     F --> H
-    F --> I[Gemini / OpenAI / OpenRouter / Groq]
-    F --> J[Serper Web Search + Wikipedia]
+
+    F --> I[External AI Providers]
+    F --> J[Web Search API]
 ```
 
-**Architecture principles:** modular backend services, reusable React components, shared TypeScript/Zod contracts (`packages/shared`), secure auth & authorization, event-driven real-time sync, database-backed persistence, provider-independent AI routing, maintainable and testable code.
+### Architecture Principles
+- Modular backend architecture with shared TypeScript/Zod contracts (`packages/shared`).
+- Reusable frontend components and a single shared authenticated socket across board, chat, notifications, and AI.
+- Fractional indexing for O(1) board reorder writes; soft deletes + reconnect snapshots for reliable chat.
+- Provider-independent AI routing so the product works with or without paid keys.
+- Maintainable, testable, containerized code.
 
-**Design decisions:** fractional indexing for O(1) board reorder writes; soft deletes + reconnect snapshots for reliable chat state; a 4-tier AI router so the product works with or without paid keys. See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for full tradeoffs and interview Q&A.
+For full tradeoffs and interview Q&A, see [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
 ---
 
@@ -158,10 +174,10 @@ flowchart TD
 | Validation | Zod |
 | AI Integration | Gemini, OpenAI-compatible APIs, OpenRouter, Groq, Wikipedia |
 | Web Search | Serper-compatible API |
-| Documents | `pdf-parse` v2, custom zero-dependency PDF 1.4 & OOXML/ZIP writers |
+| Documents | `pdf-parse` v2, zero-dependency PDF 1.4 & OOXML/ZIP writers |
 | Testing | Jest, Supertest, socket.io-client |
 | DevOps | Docker, Docker Compose, GitHub Actions |
-| Deployment | Vercel (web), Render (API + managed Postgres) |
+| Deployment | Vercel, Render |
 | Version Control | Git, GitHub |
 
 ---
@@ -174,13 +190,13 @@ TeamFlow/
 │   ├── api/                 # Express, Prisma schema & migrations, Socket.IO, AI, tests
 │   │   ├── prisma/          # schema.prisma, migrations/, seed.ts
 │   │   ├── src/
-│   │   │   ├── config/
-│   │   │   ├── middleware/
+│   │   │   ├── config/      # env, logger
+│   │   │   ├── middleware/  # auth, rbac, security, rate limiting, metrics
 │   │   │   ├── modules/     # ai, analytics, auth, chat, comments, files, notifications
 │   │   │   ├── realtime/    # events.ts, socket.ts
-│   │   │   ├── routes/
+│   │   │   ├── routes/      # auth, projects, workspaces, collaboration, ai, aiSettings
 │   │   │   └── utils/
-│   │   └── tests/           # 9 Jest/Supertest suites
+│   │   └── tests/           # 9 Jest/Supertest suites (47 tests)
 │   └── web/                 # React + Vite + Tailwind
 │       └── src/
 │           ├── components/  # AIAssistantModal, AISettingsModal, TaskModal, ...
@@ -189,8 +205,7 @@ TeamFlow/
 │           └── pages/       # Dashboard, Projects, Board, Analytics, Auth
 ├── packages/
 │   └── shared/              # Shared Zod schemas & TypeScript DTOs
-├── assets/
-│   └── karne-siddhartha.png # Author portrait
+├── assets/                  # Author portrait + real application screenshots
 ├── docs/                    # ARCHITECTURE, SECURITY, PERFORMANCE, AI, BLUEPRINT
 ├── scripts/                 # load-test.mjs
 ├── docker-compose.yml
@@ -208,7 +223,11 @@ TeamFlow/
 
 ## ⚙️ Installation & Setup
 
-**Prerequisites:** Node.js 20+, npm, Git, Docker Desktop.
+### Prerequisites
+- Node.js 20+
+- npm
+- Git
+- Docker Desktop (for PostgreSQL)
 
 ### 1. Clone the Repository
 ```bash
@@ -227,9 +246,9 @@ cp .env.example .env          # macOS / Linux
 copy .env.example .env        # Windows PowerShell
 ```
 
-The local development defaults in `.env.example` are ready to run. To enable live AI answers, add your key inside the in-app 🔑 Settings modal or set `AI_API_KEY` in `.env`.
+Local development defaults in `.env.example` are ready to use. To enable live AI responses, add your key in the in-app 🔑 Settings modal or set `AI_API_KEY` in `.env`.
 
-> **Security:** Never commit `.env`, `apps/api/.ai-runtime.json`, API keys, or production secrets. They are excluded by `.gitignore`.
+> **Security:** Never commit `.env`, `apps/api/.ai-runtime.json`, API keys, passwords, or production secrets. They are excluded by `.gitignore`.
 
 ### 4. Start PostgreSQL
 ```bash
@@ -248,7 +267,7 @@ npm run db:seed
 npm run dev
 ```
 
-Open **http://localhost:5173**. Seeded demo accounts:
+Open **http://localhost:5173** and sign in with a seeded demo account (or click a one-click role button on the sign-in screen):
 
 | Email | Password | Role |
 |---|---|---|
@@ -256,8 +275,6 @@ Open **http://localhost:5173**. Seeded demo accounts:
 | `sam@teamflow.dev` | `Password123!` | ADMIN |
 | `alex@teamflow.dev` | `Password123!` | MEMBER |
 | `jordan@teamflow.dev` | `Password123!` | VIEWER |
-
-**Try it in two browser windows with different users:** drag a task on the Kanban board; send a message in Team Chat, react with 👍, edit/delete your own message, insert an emoji from the composer; open the AI Assistant to request a PDF, PPTX, image, or upload a document and ask about it. Everything syncs live.
 
 ---
 
@@ -281,9 +298,18 @@ Open **http://localhost:5173**. Seeded demo accounts:
 
 ## 🔌 API & Real-Time Events
 
-**REST (`/api/v1`):** `/auth/login`, `/auth/refresh`, `/auth/logout`, `/workspaces`, `/projects`, `/projects/:id/tasks`, `/projects/:id/messages`, `/projects/:id/analytics`, `/notifications`, `/ai/settings`, `/ai/chat`, `/ai/documents/:id`, `/ai/images/:id`
+| Module | Responsibilities |
+|---|---|
+| Authentication | Registration, login, refresh rotation, logout |
+| Workspaces | Workspace creation, members and role management |
+| Projects | Project creation, search and filtering |
+| Tasks | Task creation, assignment, drag-and-drop updates |
+| Messages | Team chat, reactions, edit, delete, attachments |
+| Notifications | @mentions, assignments, read state |
+| Analytics | Project and team insights |
+| AI Assistant | Streaming copilot, settings, generated documents & images |
 
-**Socket.IO (JWT-authenticated):** `project:join`, `task:created`, `task:updated`, `task:deleted`, `presence:update`, `typing:update`, `chat:message`, `chat:edit` → `chat:edited`, `chat:delete` → `chat:deleted`, `chat:react` → `chat:reaction`, `chat:sync`, `chat:read`, `ai:stream`, `ai:chunk`, `ai:done`
+**REST base:** `/api/v1` · **Socket.IO (JWT-authenticated):** `project:join`, `task:created`, `task:updated`, `task:deleted`, `presence:update`, `typing:update`, `chat:message`, `chat:edit` → `chat:edited`, `chat:delete` → `chat:deleted`, `chat:react` → `chat:reaction`, `chat:sync`, `chat:read`, `ai:stream`, `ai:chunk`, `ai:done`
 
 ---
 
@@ -321,31 +347,51 @@ docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
 
 ## 🗺️ Project Roadmap
 
-- [x] Monorepo, Prisma schema, Docker Compose, CI, health check
-- [x] Authentication, JWT refresh rotation + reuse detection, RBAC
-- [x] Workspaces, projects, tasks, drag-and-drop Kanban (fractional indexing + optimistic concurrency)
-- [x] Real-time sync, presence, team chat
-- [x] Comments, @mentions, notifications, file sharing
-- [x] Analytics, indexes, caching, load testing
-- [x] Streaming AI copilot with tool calling, summaries & workload optimization
-- [x] AI images/thumbnails, PDF & PPTX generation, document Q&A, live web search
-- [x] Security hardening, 92% coverage, 0 audit vulnerabilities, `/metrics`
-- [x] Docker image, Render/Vercel configs, architecture & portfolio docs
-- [x] WhatsApp-grade chat: reactions, emoji picker, author-only edit/delete, reconnect snapshot sync
+- [x] Project architecture and planning
+- [x] Core authentication and authorization (JWT rotation, reuse detection, RBAC)
+- [x] Workspace and project management
+- [x] Task management and interactive drag-and-drop Kanban
+- [x] Real-time communication (presence, typing, read receipts)
+- [x] WhatsApp-grade chat (edit, delete, emoji reactions, emoji picker, reconnect sync)
+- [x] Comments, @mentions and notifications
+- [x] AI assistant integration (streaming, 4-tier provider strategy, tool calling)
+- [x] AI document, presentation, image generation and uploaded document Q&A
+- [x] Serper-compatible live web search
+- [x] Analytics dashboard (burndown, velocity, cycle time, workload)
+- [x] Comprehensive automated testing (47 tests, 92% coverage, 0 vulnerabilities)
+- [x] Docker, CI/CD and Render + Vercel deployment configs
 
 ---
 
-## 📸 Application Screenshots
+## 📸 Complete Screenshot Gallery (Proof of Work)
 
-Capture and add screenshots from your running app to make the project instantly tangible for recruiters:
+### Authentication & Workspace
 
-```text
-assets/dashboard.png      → Dashboard & projects
-assets/kanban.png         → Drag-and-drop Kanban board
-assets/chat.png           → WhatsApp-style chat with reactions
-assets/analytics.png      → Burndown, velocity & workload
-assets/ai-assistant.png   → Streaming copilot, PDF/PPTX/image generation
-```
+| Sign in with one-click demo roles | Workspace command center & RBAC roles |
+|---|---|
+| ![TeamFlow sign in](assets/auth.png) | ![TeamFlow dashboard](assets/dashboard.png) |
+
+### Projects & Kanban Board
+
+| Projects overview | Live drag-and-drop Kanban board |
+|---|---|
+| ![TeamFlow projects](assets/projects.png) | ![TeamFlow Kanban board](assets/kanban.png) |
+
+### WhatsApp-Grade Real-Time Team Chat
+
+![TeamFlow real-time chat with emoji reactions, edited label, deleted-message state, attachments and emoji composer](assets/chat.png)
+
+### AI Copilot, Generated PDF & Live Provider Settings
+
+| Streaming AI copilot with grounded knowledge | AI-generated 2-page PDF document card | Runtime Gemini + Serper connection status |
+|---|---|---|
+| ![TeamFlow AI copilot](assets/ai-assistant.png) | ![TeamFlow generated PDF](assets/ai-document.png) | ![TeamFlow live AI settings](assets/ai-settings.png) |
+
+### Notifications & Analytics
+
+| @mentions and task notifications | Project analytics with cache hit, burndown, velocity, status and workload |
+|---|---|
+| ![TeamFlow notifications](assets/notifications.png) | ![TeamFlow analytics](assets/analytics.png) |
 
 ---
 
@@ -374,15 +420,17 @@ assets/ai-assistant.png   → Streaming copilot, PDF/PPTX/image generation
 
 <div align="center">
 
-  <img src="assets/karne-siddhartha.png" alt="Karne Siddhartha - Software Developer and TeamFlow Creator" width="150" />
+  <img src="assets/karne-siddhartha.png" alt="Karne Siddhartha - AI and Machine Learning Engineer and Full-Stack Developer" width="180" height="180" />
 
   ### Karne Siddhartha
 
   **AI & Machine Learning Engineer | Full-Stack Developer**
 
-  B.Tech Student · AIML
+  B.Tech Student · Artificial Intelligence and Machine Learning
 
-  Passionate about Artificial Intelligence, Machine Learning, Full-Stack Development, Software Engineering, and building practical technology solutions used by real teams. Open to internships, full-time roles, and collaborative projects.
+  Interested in Artificial Intelligence, Machine Learning, Full-Stack Development, Software Engineering and building practical technology solutions used by real teams. Open to internships, full-time engineering roles, and collaborative projects.
+
+  **Creator and Developer of TeamFlow**
 
   [![GitHub](https://img.shields.io/badge/GitHub-k--siddhartha--ai-181717?style=for-the-badge&logo=github)](https://github.com/k-siddhartha-ai)
 
@@ -410,7 +458,7 @@ This project is licensed under the **MIT License**. See [LICENSE](LICENSE) for d
 
   **Designed and developed by Karne Siddhartha.**
 
-  If you are a developer, recruiter, engineering professional, or technology enthusiast, explore TeamFlow and connect with me.
+  If you are a developer, recruiter, engineering professional or technology enthusiast, explore TeamFlow and connect with me.
 
   ⭐ If you find this project interesting, consider starring the repository.
 
