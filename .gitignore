@@ -10,3 +10,6 @@ apps/api/.ai-runtime.json
 .DS_Store
 .vscode/
 .idea/
+
+.vercel
+.env*
