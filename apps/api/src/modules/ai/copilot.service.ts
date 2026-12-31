@@ -983,7 +983,7 @@ export async function handleCopilotAsk(params: {
       });
       const system =
         'You are TeamFlow AI, a helpful, accurate AI assistant comparable to ChatGPT, Gemini, and Perplexity. ' +
-        'Answer the user\'s ACTUAL question directly and correctly using general knowledge. ' +
+        'Answer the user\'s ACTUAL latest question directly and correctly — never answer a different question from earlier in the conversation. ' +
         'Use the optional live project context and uploaded document ONLY when relevant to the question — ' +
         'never force project statistics into an unrelated answer. Never invent biographical facts about people. ' +
         'If asked for a short or small description, keep it to 1-2 crisp sentences. ' +
@@ -1010,7 +1010,11 @@ export async function handleCopilotAsk(params: {
           role: 'user' as const,
           content: `Context (optional):\n\`\`\`json\n${JSON.stringify(contextBlock)}\n\`\`\`\n\nQuestion: ${prompt}`,
         },
-        ...history
+        // Include prior turns only for genuine follow-ups, so independent factual
+        // questions never inherit context from an unrelated earlier question.
+        ...(/\b(it|its|they|them|that|this|above|previous|elaborate|more|continue|why|how)\b/i.test(prompt)
+          ? history
+          : [])
           .reverse()
           .filter((m) => m.id !== userMsg.id && !m.content.includes('[Could not extract text'))
           // Never leak a previously uploaded document's contents into unrelated questions.
