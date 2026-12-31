@@ -122,7 +122,8 @@ aiRouter.post(
     const { prompt, documentId } = copilotAskSchema.parse(req.body);
     const requestId = randomUUID();
     const projectId = req.params.projectId;
-    emitToProject(projectId, 'ai:start', { requestId, prompt });
+    // Serialize all realtime broadcasts so chunks can never overtake ai:done.
+    let chain = emitToProject(projectId, 'ai:start', { requestId, prompt });
     let buffered = '';
     let lastSent = 0;
     const result = await handleCopilotAsk({
@@ -131,19 +132,26 @@ aiRouter.post(
       prompt,
       documentId,
       signal: AbortSignal.timeout(55_000),
-      onStart: () => emitToProject(projectId, 'ai:thinking', { requestId }),
+      onStart: () => {
+        chain = chain.then(() => emitToProject(projectId, 'ai:thinking', { requestId }));
+      },
       onChunk: (text) => {
         buffered += text;
         const now = Date.now();
         if (now - lastSent > 180) {
-          emitToProject(projectId, 'ai:chunk', { requestId, text: buffered });
+          const payload = buffered;
           buffered = '';
           lastSent = now;
+          chain = chain.then(() => emitToProject(projectId, 'ai:chunk', { requestId, text: payload }));
         }
       },
     });
-    if (buffered) emitToProject(projectId, 'ai:chunk', { requestId, text: buffered });
-    emitToProject(projectId, 'ai:done', { requestId, ...result });
+    if (buffered) {
+      const payload = buffered;
+      chain = chain.then(() => emitToProject(projectId, 'ai:chunk', { requestId, text: payload }));
+    }
+    await chain;
+    await emitToProject(projectId, 'ai:done', { requestId, ...result });
     res.json({ requestId, ...result });
   }),
 );

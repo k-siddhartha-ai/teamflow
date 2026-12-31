@@ -621,6 +621,9 @@ export async function generateAiDocument(params: {
   const format = params.format ?? 'pdf';
   const { lookupKnowledge, liveWebSearch } = await import('./knowledge.service');
   const knowledge = await lookupKnowledge(params.prompt);
+  // Strip generation instructions ("generate the word document for ML") so the LLM
+  // writes about the actual subject (Machine Learning), not about generating documents.
+  const subject = knowledge?.title || cleanDocTitle(params.prompt);
   let markdown = '';
   let provider = 'offline-generator';
 
@@ -643,8 +646,8 @@ export async function generateAiDocument(params: {
         {
           role: 'user' as const,
           content: attempt === 0
-            ? `Write a complete, accurate document about: ${params.prompt}`
-            : `Write a concise structured Markdown report covering: ${params.prompt}`,
+            ? `Write a complete, accurate educational document about: ${subject}. Include an Overview, Key Concepts, Applications, Advantages, Disadvantages, and Future Scope. Do not mention document generation itself.`
+            : `Write a concise structured Markdown report covering: ${subject}. Do not mention document generation itself.`,
         },
       ];
       const content = await streamRealLLM(
@@ -663,7 +666,7 @@ export async function generateAiDocument(params: {
   }
 
   if (!markdown) {
-    const web = cfg.searchApiKey ? await liveWebSearch(params.prompt) : null;
+    const web = cfg.searchApiKey ? await liveWebSearch(subject) : null;
     const cleaned = params.prompt
       .replace(/^(?:please\s+)?(?:send me|give me|generate|create|write|draft|make|prepare|produce)\s+/i, '')
       .replace(/^(?:a|an|the|perfect|perfectly|proper)?\s*(?:document|pdf|report|guide|notes)?\s*(?:perfectly|for|of|about|on)?\s*/i, '')

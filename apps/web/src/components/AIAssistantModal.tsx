@@ -128,12 +128,12 @@ export default function AIAssistantModal({
     const onChunk = ({ requestId: rid, text }: { requestId: string; text: string }) => {
       if (rid !== requestId && requestId !== null) return;
       setThinking(false);
+      // Only append to the active streaming bubble. Never create a new bubble from a
+      // late chunk — ai:done carries the authoritative full answer.
       setMessages((prev) => {
         const last = prev[prev.length - 1];
-        if (last?.streaming) {
-          return [...prev.slice(0, -1), { ...last, content: last.content + text }];
-        }
-        return [...prev, { id: rid, role: 'ASSISTANT', content: text, toolUsed: null, streaming: true }];
+        if (last?.streaming) return [...prev.slice(0, -1), { ...last, content: last.content + text }];
+        return prev;
       });
     };
     const onDone = (payload: {
