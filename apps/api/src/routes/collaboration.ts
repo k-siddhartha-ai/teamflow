@@ -1,12 +1,20 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { Router } from 'express';
+import { z } from 'zod';
 import { createCommentSchema } from '@teamflow/shared';
 import { prisma } from '../db/prisma';
 import { authenticate } from '../middleware/auth';
 import { AppError, asyncHandler } from '../middleware/error';
 import { requireProjectAccess } from '../middleware/rbac';
-import { createChatMessageWithAttachment } from '../modules/chat/chat.service';
+import {
+  chatMessageSchema,
+  createChatMessageWithAttachment,
+  createProjectMessage,
+  deleteChatMessage,
+  editChatMessage,
+  toggleChatReaction,
+} from '../modules/chat/chat.service';
 import { createComment, listComments } from '../modules/comments/comment.service';
 import { UPLOAD_DIR, upload } from '../modules/files/upload';
 import { emitToProject } from '../realtime/events';
@@ -166,5 +174,79 @@ collaborationRouter.post(
     );
     emitToProject(req.params.projectId, 'chat:message', message);
     res.status(201).json(message);
+  }),
+);
+
+// REST equivalents of the realtime chat events (used by serverless cloud deployments).
+collaborationRouter.post(
+  '/:projectId/messages',
+  requireProjectAccess('MEMBER'),
+  asyncHandler(async (req, res) => {
+    const { body } = chatMessageSchema.parse(req.body);
+    const message = await createProjectMessage(req.project!, req.user!.id, body);
+    emitToProject(req.params.projectId, 'chat:message', message);
+    res.status(201).json(message);
+  }),
+);
+
+collaborationRouter.patch(
+  '/:projectId/messages/:messageId',
+  requireProjectAccess('MEMBER'),
+  asyncHandler(async (req, res) => {
+    const { body } = chatMessageSchema.parse(req.body);
+    const message = await editChatMessage(req.project!, req.user!.id, req.params.messageId, body);
+    if (!message) throw new AppError(403, 'FORBIDDEN', 'Only the author can edit this message');
+    emitToProject(req.params.projectId, 'chat:edited', message);
+    res.json(message);
+  }),
+);
+
+collaborationRouter.delete(
+  '/:projectId/messages/:messageId',
+  requireProjectAccess('MEMBER'),
+  asyncHandler(async (req, res) => {
+    const ok = await deleteChatMessage(req.project!, req.user!.id, req.params.messageId);
+    if (!ok) throw new AppError(403, 'FORBIDDEN', 'Only the author can delete this message');
+    emitToProject(req.params.projectId, 'chat:deleted', { projectId: req.params.projectId, messageId: req.params.messageId });
+    res.status(204).send();
+  }),
+);
+
+collaborationRouter.post(
+  '/:projectId/messages/:messageId/react',
+  requireProjectAccess('VIEWER'),
+  asyncHandler(async (req, res) => {
+    const { emoji } = z.object({ emoji: z.string().min(1).max(16) }).parse(req.body);
+    const message = await toggleChatReaction(req.project!, req.user!.id, req.params.messageId, emoji);
+    if (!message) throw new AppError(404, 'NOT_FOUND', 'Message not found');
+    emitToProject(req.params.projectId, 'chat:reaction', message);
+    res.json(message);
+  }),
+);
+
+collaborationRouter.post(
+  '/:projectId/chat/read',
+  requireProjectAccess('VIEWER'),
+  asyncHandler(async (req, res) => {
+    emitToProject(req.params.projectId, 'chat:read', {
+      userId: req.user!.id,
+      name: req.user!.name,
+      at: new Date().toISOString(),
+    });
+    res.status(204).send();
+  }),
+);
+
+collaborationRouter.post(
+  '/:projectId/typing',
+  requireProjectAccess('VIEWER'),
+  asyncHandler(async (req, res) => {
+    const { typing } = z.object({ typing: z.boolean() }).parse(req.body);
+    emitToProject(req.params.projectId, 'typing:update', {
+      userId: req.user!.id,
+      name: req.user!.name,
+      typing,
+    });
+    res.status(204).send();
   }),
 );

@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { Router } from 'express';
 import { z } from 'zod';
 import { aiBreakdownRequestSchema } from '@teamflow/shared';
@@ -6,7 +7,8 @@ import { generateAiDocument, generateAiImage, generateAiPresentation, saveAiDocu
 import { authenticate } from '../middleware/auth';
 import { asyncHandler } from '../middleware/error';
 import { requireProjectAccess } from '../middleware/rbac';
-import { clearConversation, getConversation } from '../modules/ai/copilot.service';
+import { clearConversation, copilotAskSchema, getConversation, handleCopilotAsk } from '../modules/ai/copilot.service';
+import { emitToProject } from '../realtime/events';
 import {
   applyWorkloadSuggestion,
   generateBreakdown,
@@ -109,6 +111,40 @@ aiRouter.delete(
   asyncHandler(async (req, res) => {
     await clearConversation(req.project!.id, req.user!.id);
     res.status(204).send();
+  }),
+);
+
+/** Serverless streaming equivalent of socket 'ai:ask' — relays chunks via Supabase Realtime. */
+aiRouter.post(
+  '/:projectId/ai/chat',
+  requireProjectAccess('VIEWER'),
+  asyncHandler(async (req, res) => {
+    const { prompt, documentId } = copilotAskSchema.parse(req.body);
+    const requestId = randomUUID();
+    const projectId = req.params.projectId;
+    emitToProject(projectId, 'ai:start', { requestId, prompt });
+    let buffered = '';
+    let lastSent = 0;
+    const result = await handleCopilotAsk({
+      project: req.project!,
+      user: req.user!,
+      prompt,
+      documentId,
+      signal: AbortSignal.timeout(55_000),
+      onStart: () => emitToProject(projectId, 'ai:thinking', { requestId }),
+      onChunk: (text) => {
+        buffered += text;
+        const now = Date.now();
+        if (now - lastSent > 180) {
+          emitToProject(projectId, 'ai:chunk', { requestId, text: buffered });
+          buffered = '';
+          lastSent = now;
+        }
+      },
+    });
+    if (buffered) emitToProject(projectId, 'ai:chunk', { requestId, text: buffered });
+    emitToProject(projectId, 'ai:done', { requestId, ...result });
+    res.json({ requestId, ...result });
   }),
 );
 

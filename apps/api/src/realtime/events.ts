@@ -9,12 +9,28 @@ export function setIo(server: Server | null) {
   io = server;
 }
 
-/** Broadcast a server event to everyone in a project's room (no-op in REST-only tests). */
-export function emitToProject<T>(projectId: string, event: string, payload: T) {
-  io?.to(roomForProject(projectId)).emit(event, payload);
+/**
+ * Serverless-friendly realtime relay.
+ * - Local dev / tests: Socket.IO rooms when an io server is attached.
+ * - Vercel Functions: Supabase Realtime Broadcast REST API (no persistent socket needed).
+ */
+function relay(topic: string, event: string, payload: unknown) {
+  const url = process.env.SUPABASE_URL;
+  const key = process.env.SUPABASE_PUBLISHABLE_KEY;
+  if (!url || !key) return;
+  void fetch(`${url.replace(/\/$/, '')}/realtime/v1/api/broadcast`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', apikey: key, Authorization: `Bearer ${key}` },
+    body: JSON.stringify({ messages: [{ topic, event, payload, private: false }] }),
+  }).catch(() => {});
 }
 
-/** Push a user-scoped event (e.g. notification) to all of that user's active sockets. */
+export function emitToProject<T>(projectId: string, event: string, payload: T) {
+  io?.to(roomForProject(projectId)).emit(event, payload);
+  relay(roomForProject(projectId), event, payload);
+}
+
 export function emitToUser<T>(userId: string, event: string, payload: T) {
   io?.to(roomForUser(userId)).emit(event, payload);
+  relay(roomForUser(userId), event, payload);
 }
