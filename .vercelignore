@@ -1,0 +1,8 @@
+.env
+.env.*
+!.env.example
+apps/api/.ai-runtime.json
+apps/api/uploads/
+coverage/
+node_modules/*/coverage/
+*.log

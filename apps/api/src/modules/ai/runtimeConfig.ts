@@ -16,7 +16,9 @@ interface RuntimeSettings {
 const SETTINGS_FILE = path.resolve(__dirname, '../../../.ai-runtime.json');
 
 function loadSettings(): RuntimeSettings {
-  if (env.NODE_ENV === 'test') return {};
+  // On Vercel, secrets live in server environment variables. Never load a bundled
+  // local .ai-runtime.json (wrong provider/base URL could override env config).
+  if (env.NODE_ENV === 'test' || process.env.VERCEL) return {};
   try {
     if (fs.existsSync(SETTINGS_FILE)) {
       return JSON.parse(fs.readFileSync(SETTINGS_FILE, 'utf8')) as RuntimeSettings;
@@ -28,7 +30,7 @@ function loadSettings(): RuntimeSettings {
 }
 
 function saveSettings(next: RuntimeSettings) {
-  if (env.NODE_ENV === 'test') return;
+  if (env.NODE_ENV === 'test' || process.env.VERCEL) return;
   try {
     fs.writeFileSync(SETTINGS_FILE, JSON.stringify(next), { mode: 0o600 });
   } catch {

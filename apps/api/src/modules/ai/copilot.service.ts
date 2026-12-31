@@ -1074,10 +1074,17 @@ export async function handleCopilotAsk(params: {
     );
     usedFallback = true;
     activeProvider = provider.name;
-    if (liveResults && liveResults.length > 0) {
+    if (knowledge && factualQuestion) {
       content =
-        `**Live web results for "${prompt.slice(0, 120)}"**\n` +
-        liveResults.map((r) => `• ${r.snippet.slice(0, 320)}${r.link ? ` ([source](${r.link}))` : ''}`).join('\n');
+        knowledge.structured ??
+        `**${knowledge.title}**\n${knowledge.extract}\n\nSource: [${knowledge.source === 'wikipedia' ? 'Wikipedia' : 'Curated reference'}](${knowledge.url})`;
+      toolUsed = 'knowledge_lookup';
+      activeProvider = knowledge.source === 'curated' ? 'curated-fact' : 'wikipedia-live';
+    } else if (liveResults && liveResults.length > 0) {
+      content = liveResults
+        .slice(0, 2)
+        .map((r) => `${r.snippet.slice(0, 340).trim()}${r.link ? ` ([source](${r.link}))` : ''}`)
+        .join('\n\n');
       toolUsed = 'live_web_search';
       activeProvider = 'serper-live';
     } else if (asksCurrentData && !liveResults) {
