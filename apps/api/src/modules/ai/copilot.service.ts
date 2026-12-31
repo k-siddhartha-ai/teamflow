@@ -914,7 +914,7 @@ export async function handleCopilotAsk(params: {
   // question not already covered by curated knowledge.
   const shouldSearch =
     Boolean(cfg.searchApiKey) &&
-    (asksCurrentData || (!knowledge && intent === 'general'));
+    (asksCurrentData || intent === 'general');
   const liveResults = shouldSearch ? await liveWebSearch(prompt) : null;
   const factualQuestion =
     !asksCurrentData &&

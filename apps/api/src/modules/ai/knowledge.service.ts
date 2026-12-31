@@ -129,6 +129,13 @@ const CURATED_FACTS: Array<{ test: RegExp; title: string; extract: string; url: 
     url: 'https://en.wikipedia.org/wiki/Ram_Charan',
   },
   {
+    test: /president of india|who is the president of india/i,
+    title: 'Droupadi Murmu — President of India',
+    extract:
+      'Droupadi Murmu is the 15th and current President of India, assuming office on 25 July 2022. She is the first person from a Scheduled Tribe community and the second woman to hold the office.',
+    url: 'https://en.wikipedia.org/wiki/Droupadi_Murmu',
+  },
+  {
     test: /prime minister of india/i,
     title: 'Prime Minister of India',
     extract:

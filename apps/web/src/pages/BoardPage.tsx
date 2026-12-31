@@ -759,6 +759,7 @@ export default function BoardPage() {
         {/* Add task form */}
         {addStatus && canEdit && (
           <form
+            key={addStatus}
             onSubmit={createTask}
             className="mb-5 rounded-xl border border-indigo-200 bg-white p-4 shadow-sm animate-fade-up flex flex-wrap gap-3 items-end"
           >
