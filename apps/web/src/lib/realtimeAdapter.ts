@@ -72,12 +72,17 @@ export class SupabaseRealtimeClient implements RealtimeClient {
       .on('broadcast', { event: '*' }, ({ event, payload }) => this.dispatch(event, payload))
       .on('presence', { event: 'sync' }, () => {
         const state = channel.presenceState();
-        const users = Object.values(state).flat().map((p: any) => ({
-          userId: p.userId,
-          name: p.name,
-          email: p.email,
-        }));
-        this.dispatch('presence:update', { users });
+        // Supabase keeps one entry per connection/tab; deduplicate by userId
+        // so two online people show exactly two avatars, not duplicates.
+        const unique = new Map<string, { userId: string; name: string; email: string }>();
+        for (const entries of Object.values(state)) {
+          for (const p of entries as any[]) {
+            if (p?.userId && !unique.has(p.userId)) {
+              unique.set(p.userId, { userId: p.userId, name: p.name, email: p.email });
+            }
+          }
+        }
+        this.dispatch('presence:update', { users: [...unique.values()] });
       });
     this.channels.set(`project:${projectId}`, channel);
     await channel.subscribe(async (status) => {
