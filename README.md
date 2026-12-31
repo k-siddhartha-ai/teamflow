@@ -67,10 +67,10 @@ From interactive drag-and-drop Kanban boards and WhatsApp-grade team chat to pro
 | Team Chat | Author-only message editing and soft deletion, emoji reactions + picker, file sharing, **`chat:sync` on reconnect** | Reliable cross-client synchronization |
 | Access Management | Four-level RBAC: OWNER, ADMIN, MEMBER, VIEWER | Secure authorization on REST + sockets |
 | AI Productivity | Streaming AI copilot, tool calling, 4-tier provider strategy, project assistance | Provider-independent integration |
-| Document Generation | Zero-dependency PDF 1.4, PPTX (OOXML/ZIP) and Markdown generation; AI images & thumbnails | File processing and generation |
+| Document Generation | Zero-dependency PDF 1.4, Word (.docx), PPTX (OOXML/ZIP) and Markdown generation; AI images & thumbnails | File processing and generation |
 | Knowledge Assistance | Uploaded PDF/DOC/TXT/CSV/JSON Q&A + Serper-compatible live web search | Contextual information retrieval |
 | Analytics | Burndown, velocity, cycle time and workload | Indexed PostgreSQL queries + stampede-safe cache |
-| Reliability | Docker, 48 automated tests, 92% coverage, `/health` and `/metrics` | Maintainability and deployment readiness |
+| Reliability | Docker, 49 automated tests, 92% coverage, `/health` and `/metrics` | Maintainability and deployment readiness |
 
 ---
 
@@ -107,7 +107,7 @@ Connect Google Gemini, OpenAI-compatible APIs, OpenRouter, or Groq at runtime vi
 - Project summaries, unique per-task descriptions with exact line counts (no prompt echo), planning assistance, and workload optimization.
 
 ### 5. AI Document & Content Generation
-- Generate **PDF documents**, **PowerPoint presentations (.pptx)**, and **Markdown** files.
+- Generate **PDF documents**, **Word documents (.docx)**, **PowerPoint presentations (.pptx)**, and **Markdown** files.
 - Generate AI **images and 16:9 thumbnails** (embeddable into slides).
 - Upload **PDF, DOC, TXT, CSV, JSON** files and ask contextual questions about their contents.
 - Signed preview & download URLs for generated deliverables.
@@ -178,7 +178,7 @@ For full tradeoffs and interview Q&A, see [`docs/ARCHITECTURE.md`](docs/ARCHITEC
 | Validation | Zod |
 | AI Integration | Gemini, OpenAI-compatible APIs, OpenRouter, Groq |
 | Web Search | Serper-compatible API |
-| Documents | `pdf-parse` v2, zero-dependency PDF 1.4 & OOXML/ZIP writers |
+| Documents | `pdf-parse` v2, zero-dependency PDF 1.4 & OOXML/ZIP writers (DOCX + PPTX) |
 | Testing | Jest, Supertest, socket.io-client |
 | DevOps | Docker, Docker Compose, GitHub Actions |
 | Deployment | Vercel, Render |
@@ -199,7 +199,7 @@ TeamFlow/
 │   │   │   ├── realtime/    # events.ts, socket.ts
 │   │   │   ├── routes/      # auth, projects, workspaces, collaboration, ai, aiSettings
 │   │   │   └── utils/
-│   │   └── tests/           # 9 Jest/Supertest suites (48 tests)
+│   │   └── tests/           # 9 Jest/Supertest suites (49 tests)
 │   └── web/                 # React + Vite + Tailwind
 │       └── src/
 │           ├── components/  # AIAssistantModal, AISettingsModal, TaskModal, ...
@@ -317,7 +317,7 @@ Open **http://localhost:5173** and sign in with a seeded demo account (or click 
 | Check | Result (measured locally) |
 |---|---|
 | `npm run typecheck` | ✅ Pass (strict TypeScript) |
-| `npm run test` | ✅ **48 / 48** passing across **9 suites** |
+| `npm run test` | ✅ **49 / 49** passing across **9 suites** |
 | `npm run test:coverage` | ✅ **92%** line coverage |
 | `npm run build` | ✅ Pass |
 | `npm audit` | ✅ **0 vulnerabilities** |
@@ -371,7 +371,7 @@ docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
 - [x] AI document, presentation, image generation and uploaded document Q&A
 - [x] Serper-compatible live web search
 - [x] Analytics dashboard (burndown, velocity, cycle time, workload)
-- [x] Comprehensive automated testing (48 tests, 92% coverage, 0 vulnerabilities)
+- [x] Comprehensive automated testing (49 tests, 92% coverage, 0 vulnerabilities)
 - [x] Docker, CI/CD and Render + Vercel deployment configs
 
 ---
@@ -415,7 +415,7 @@ docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
 - Implemented JWT-authenticated Socket.IO rooms with presence, live task propagation, @mention fan-out, and WhatsApp-grade team chat (reactions, emoji picker, author-only edit/delete, read receipts, reconnect snapshot reconciliation).
 - Designed indexed PostgreSQL aggregations and stampede-safe caching for burndown, velocity, and workload analytics; measured 59 ms p95 under 12 concurrent workers.
 - Built a streaming AI copilot over authenticated Socket.IO with a 4-tier provider strategy, live web search, uploaded document Q&A, AI image/thumbnail generation, and zero-dependency PDF/PPTX writers.
-- Achieved 92% line coverage across 48 tests with 0 dependency vulnerabilities; containerized with Docker and configured CI/CD for Render + Vercel.
+- Achieved 92% line coverage across 49 tests with 0 dependency vulnerabilities; containerized with Docker and configured CI/CD for Render + Vercel.
 
 ---
 
