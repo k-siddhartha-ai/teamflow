@@ -31,9 +31,7 @@
 
 ---
 
-> 🌐 **Live Demo:** [**https://teamflow-sepia.vercel.app**](https://teamflow-sepia.vercel.app) — sign in with `priya@teamflow.dev` / `Password123!` (or click a one-click demo role).
->
-> ⚠️ **Demo availability (please read):** This is a **100% free deployment** — the React frontend is hosted on Vercel, and the Express + Socket.IO API is exposed through a **free Cloudflare Tunnel to the developer's local machine** (`localhost:4000`) backed by Docker PostgreSQL. **Sign-in works only while the local API, Docker database, and tunnel are running** (kept online during interviews and scheduled demos). If sign-in fails because the demo is offline, clone the repo and follow [Installation & Setup](#️-installation--setup) to run the full app locally in a few minutes — or [contact me](mailto:karnesiddhartha04@gmail.com) for a live walkthrough.
+> 🌐 **Live Demo (24/7 online):** [**https://teamflow-sepia.vercel.app**](https://teamflow-sepia.vercel.app) — sign in with `priya@teamflow.dev` / `Password123!` (or click a one-click demo role). Fully cloud-hosted — **no local setup needed** to try it.
 
 ---
 
@@ -72,7 +70,7 @@ From interactive drag-and-drop Kanban boards and WhatsApp-grade team chat to pro
 | Document Generation | Zero-dependency PDF 1.4, PPTX (OOXML/ZIP) and Markdown generation; AI images & thumbnails | File processing and generation |
 | Knowledge Assistance | Uploaded PDF/DOC/TXT/CSV/JSON Q&A + Serper-compatible live web search | Contextual information retrieval |
 | Analytics | Burndown, velocity, cycle time and workload | Indexed PostgreSQL queries + stampede-safe cache |
-| Reliability | Docker, 47 automated tests, 92% coverage, `/health` and `/metrics` | Maintainability and deployment readiness |
+| Reliability | Docker, 48 automated tests, 92% coverage, `/health` and `/metrics` | Maintainability and deployment readiness |
 
 ---
 
@@ -201,7 +199,7 @@ TeamFlow/
 │   │   │   ├── realtime/    # events.ts, socket.ts
 │   │   │   ├── routes/      # auth, projects, workspaces, collaboration, ai, aiSettings
 │   │   │   └── utils/
-│   │   └── tests/           # 9 Jest/Supertest suites (47 tests)
+│   │   └── tests/           # 9 Jest/Supertest suites (48 tests)
 │   └── web/                 # React + Vite + Tailwind
 │       └── src/
 │           ├── components/  # AIAssistantModal, AISettingsModal, TaskModal, ...
@@ -319,7 +317,7 @@ Open **http://localhost:5173** and sign in with a seeded demo account (or click 
 | Check | Result (measured locally) |
 |---|---|
 | `npm run typecheck` | ✅ Pass (strict TypeScript) |
-| `npm run test` | ✅ **47 / 47** passing across **9 suites** |
+| `npm run test` | ✅ **48 / 48** passing across **9 suites** |
 | `npm run test:coverage` | ✅ **92%** line coverage |
 | `npm run build` | ✅ Pass |
 | `npm audit` | ✅ **0 vulnerabilities** |
@@ -339,16 +337,18 @@ npm audit
 
 ## 🚀 Deployment
 
-**🌐 Live Demo:** [**https://teamflow-sepia.vercel.app**](https://teamflow-sepia.vercel.app) — Vercel frontend (`VITE_API_URL`) → free Cloudflare Tunnel → local API (`localhost:4000`) → Docker PostgreSQL. ⚠️ Requires the author's local Docker + `npm run dev` + tunnel to be running for sign-in; otherwise run locally using [Installation & Setup](#️-installation--setup). Demo credentials are listed there too.
+**🌐 Live Demo (24/7, fully cloud, ₹0):** [**https://teamflow-sepia.vercel.app**](https://teamflow-sepia.vercel.app) — sign in with `priya@teamflow.dev` / `Password123!`. No local commands, Docker, or tunnel required.
 
-**Cloud Blueprint option (24/7):** `render.yaml` defines `teamflow-api` (Docker) + `teamflow-db` (managed PostgreSQL) for Render; set `VITE_API_URL` on Vercel and `WEB_ORIGIN` on Render.
-
-| Component | Platform | Config |
+| Component | Production (Live Demo) | Local development |
 |---|---|---|
-| Frontend | Vercel | `vercel.json` (`VITE_API_URL` → API origin) |
-| Backend | Cloudflare Tunnel → local API (live demo) / Render (`render.yaml`) | JWT auth, Socket.IO rooms |
-| Database | Docker PostgreSQL (live demo) / Managed PostgreSQL on Render | Prisma migrations + `npm run db:seed` |
-| Containers | Docker / Docker Compose | `apps/api/Dockerfile`, `docker-compose.prod.yml` |
+| Frontend | Vercel (`apps/web/dist`) | Vite `:5173` |
+| REST + AI API | Vercel Serverless Functions (`api/[...path].ts`) — same origin | Express `:4000` |
+| Database | Supabase PostgreSQL (Prisma migrations + seed, IPv4 session pooler) | Docker PostgreSQL |
+| Real-time | Supabase Realtime Broadcast + Presence (Socket.IO-compatible adapter) | Socket.IO rooms |
+| Files | `/tmp` writable runtime + signed URLs | `apps/api/uploads/` |
+| Containers / Blueprint | — | `apps/api/Dockerfile`, `docker-compose.prod.yml`, `render.yaml` |
+
+Cloud env vars: `DATABASE_URL`, `JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET`, `WEB_ORIGIN`, `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`.
 
 Local production-like stack:
 ```powershell
@@ -371,7 +371,7 @@ docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
 - [x] AI document, presentation, image generation and uploaded document Q&A
 - [x] Serper-compatible live web search
 - [x] Analytics dashboard (burndown, velocity, cycle time, workload)
-- [x] Comprehensive automated testing (47 tests, 92% coverage, 0 vulnerabilities)
+- [x] Comprehensive automated testing (48 tests, 92% coverage, 0 vulnerabilities)
 - [x] Docker, CI/CD and Render + Vercel deployment configs
 
 ---
@@ -415,7 +415,7 @@ docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
 - Implemented JWT-authenticated Socket.IO rooms with presence, live task propagation, @mention fan-out, and WhatsApp-grade team chat (reactions, emoji picker, author-only edit/delete, read receipts, reconnect snapshot reconciliation).
 - Designed indexed PostgreSQL aggregations and stampede-safe caching for burndown, velocity, and workload analytics; measured 59 ms p95 under 12 concurrent workers.
 - Built a streaming AI copilot over authenticated Socket.IO with a 4-tier provider strategy, live web search, uploaded document Q&A, AI image/thumbnail generation, and zero-dependency PDF/PPTX writers.
-- Achieved 92% line coverage across 47 tests with 0 dependency vulnerabilities; containerized with Docker and configured CI/CD for Render + Vercel.
+- Achieved 92% line coverage across 48 tests with 0 dependency vulnerabilities; containerized with Docker and configured CI/CD for Render + Vercel.
 
 ---
 

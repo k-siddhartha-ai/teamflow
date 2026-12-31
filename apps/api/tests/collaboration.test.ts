@@ -191,4 +191,47 @@ describe('Notifications', () => {
     const afterRead = await request(app).get('/api/v1/notifications').set(bearer(member.token));
     expect(afterRead.body.unreadCount).toBe(0);
   });
+
+  it('supports cloud REST chat create, edit, reactions, and author-only delete', async () => {
+    const { owner, member, projectId } = await setup();
+
+    const created = await request(app)
+      .post(`/api/v1/projects/${projectId}/messages`)
+      .set(bearer(owner.token))
+      .send({ body: 'Hello cloud' });
+    expect(created.status).toBe(201);
+    const messageId = created.body.id as string;
+
+    const edited = await request(app)
+      .patch(`/api/v1/projects/${projectId}/messages/${messageId}`)
+      .set(bearer(owner.token))
+      .send({ body: 'Hello cloud team' });
+    expect(edited.status).toBe(200);
+    expect(edited.body.body).toBe('Hello cloud team');
+    expect(edited.body.editedAt).toBeTruthy();
+
+    const forbiddenEdit = await request(app)
+      .patch(`/api/v1/projects/${projectId}/messages/${messageId}`)
+      .set(bearer(member.token))
+      .send({ body: 'hijacked' });
+    expect(forbiddenEdit.status).toBe(403);
+
+    const reacted = await request(app)
+      .post(`/api/v1/projects/${projectId}/messages/${messageId}/react`)
+      .set(bearer(member.token))
+      .send({ emoji: '👍' });
+    expect(reacted.status).toBe(200);
+    expect(reacted.body.reactions[0].emoji).toBe('👍');
+
+    expect(
+      (await request(app).post(`/api/v1/projects/${projectId}/typing`).set(bearer(member.token)).send({ typing: true })).status,
+    ).toBe(204);
+
+    expect(
+      (await request(app).delete(`/api/v1/projects/${projectId}/messages/${messageId}`).set(bearer(member.token))).status,
+    ).toBe(403);
+    expect(
+      (await request(app).delete(`/api/v1/projects/${projectId}/messages/${messageId}`).set(bearer(owner.token))).status,
+    ).toBe(204);
+  });
 });
