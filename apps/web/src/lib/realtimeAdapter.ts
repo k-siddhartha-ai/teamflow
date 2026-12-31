@@ -156,7 +156,7 @@ export class SupabaseRealtimeClient implements RealtimeClient {
           case 'ai:ask': {
             const res = await apiRequest<any>(`/projects/${projectId}/ai/chat`, {
               method: 'POST',
-              body: JSON.stringify({ projectId, prompt: payload.text, documentId: payload.documentId }),
+              body: JSON.stringify({ projectId, prompt: payload.prompt ?? payload.text, documentId: payload.documentId }),
             });
             this.dispatch('ai:done', { requestId: res.requestId, ...res });
             return safeAck({ ok: true, requestId: res.requestId });
