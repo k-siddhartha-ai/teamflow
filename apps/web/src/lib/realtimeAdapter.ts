@@ -58,6 +58,8 @@ export class SupabaseRealtimeClient implements RealtimeClient {
     this.channels.set(`user:${this.userId}`, channel);
     await channel.subscribe((status) => {
       this.connected = status === 'SUBSCRIBED';
+      if (status === 'SUBSCRIBED') this.dispatch('connect');
+      else this.dispatch('disconnect');
     });
   }
 
@@ -88,6 +90,7 @@ export class SupabaseRealtimeClient implements RealtimeClient {
     await channel.subscribe(async (status) => {
       if (status !== 'SUBSCRIBED') return;
       this.connected = true;
+      this.dispatch('connect');
       await channel.track({ userId: this.user.id, name: this.user.name, email: this.user.email });
       // Authoritative snapshot on join/reconnect (replaces socket 'chat:sync').
       try {
