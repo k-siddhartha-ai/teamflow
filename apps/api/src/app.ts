@@ -146,11 +146,13 @@ export function createApp() {
           ? 'application/pdf'
           : doc.format === 'pptx'
             ? 'application/vnd.openxmlformats-officedocument.presentationml.presentation'
-            : doc.format === 'md'
-              ? 'text/markdown'
-              : 'text/plain';
+            : doc.format === 'docx'
+              ? 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+              : doc.format === 'md'
+                ? 'text/markdown'
+                : 'text/plain';
       res.type(mime);
-      res.setHeader('Content-Disposition', doc.format === 'pptx' ? 'attachment' : 'inline');
+      res.setHeader('Content-Disposition', doc.format === 'pptx' || doc.format === 'docx' ? 'attachment' : 'inline');
       res.sendFile(filePath);
     }),
   );

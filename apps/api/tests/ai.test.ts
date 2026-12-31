@@ -259,4 +259,26 @@ describe('AI evals (schema, grounding, caching)', () => {
     expect(limited.status).toBe(429);
     expect(limited.body.error.code).toBe('AI_RATE_LIMITED');
   });
+
+  it('generates a valid OOXML Word (.docx) document', async () => {
+    const { owner, projectId } = ctx;
+    const res = await request(app)
+      .post(`/api/v1/projects/${projectId}/ai/documents/generate`)
+      .set(bearer(owner.token))
+      .send({ prompt: 'Word document about Artificial Intelligence', format: 'docx' });
+    expect(res.status).toBe(201);
+    expect(res.body.format).toBe('docx');
+    expect(res.body.title.toLowerCase()).toContain('artificial intelligence');
+    const file = await request(app)
+      .get(res.body.previewUrl)
+      .buffer(true)
+      .parse((r, cb) => {
+        const chunks: Buffer[] = [];
+        r.on('data', (c) => chunks.push(Buffer.from(c)));
+        r.on('end', () => cb(null, Buffer.concat(chunks)));
+      });
+    expect(file.status).toBe(200);
+    expect(file.headers['content-type']).toContain('wordprocessingml.document');
+    expect((file.body as Buffer).subarray(0, 2).toString()).toBe('PK');
+  });
 });

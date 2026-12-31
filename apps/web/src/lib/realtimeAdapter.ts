@@ -158,7 +158,8 @@ export class SupabaseRealtimeClient implements RealtimeClient {
               method: 'POST',
               body: JSON.stringify({ projectId, prompt: payload.prompt ?? payload.text, documentId: payload.documentId }),
             });
-            this.dispatch('ai:done', { requestId: res.requestId, ...res });
+            // ai:done is already broadcast to all subscribers (including this client)
+            // via Supabase Realtime — dispatching it again here would duplicate every answer.
             return safeAck({ ok: true, requestId: res.requestId });
           }
           case 'ai:stop':

@@ -64,7 +64,7 @@ aiRouter.post(
     const input = z
       .object({
         prompt: z.string().trim().min(2).max(1000),
-        format: z.enum(['pdf', 'md', 'txt']).default('pdf'),
+        format: z.enum(['pdf', 'docx', 'md', 'txt']).default('pdf'),
         pages: z.number().int().min(1).max(12).optional(),
       })
       .parse(req.body);

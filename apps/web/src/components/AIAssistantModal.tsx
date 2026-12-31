@@ -54,6 +54,7 @@ const SUGGESTIONS = [
   'Explain React hooks',
   'Generate a thumbnail for a coding tutorial',
   'Generate a PDF about JWT security best practices',
+  'Generate a Word document about Artificial Intelligence',
   'Generate a 4 slides PPT about software engineering',
   'Create a task called "Add offline sync"',
 ];
@@ -146,6 +147,8 @@ export default function AIAssistantModal({
       sendingRef.current = false;
       setRequestId(null);
       setMessages((prev) => {
+        // Idempotent: a broadcast plus a REST ack must never append the same answer twice.
+        if (prev.some((m) => m.id === payload.message.id)) return prev;
         const last = prev[prev.length - 1];
         if (last?.streaming) {
           return [

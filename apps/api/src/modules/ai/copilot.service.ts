@@ -932,7 +932,13 @@ export async function handleCopilotAsk(params: {
       content = `Created **${generatedDocument.title}** (.pptx). Download the presentation below and open it in PowerPoint, Google Slides, or LibreOffice.`;
       toolUsed = 'generate_presentation';
     } else if (intent === 'generate_document') {
-      const format = /\b(markdown|\.md)\b/i.test(prompt) ? 'md' : /\b(\.txt|plain text)\b/i.test(prompt) ? 'txt' : 'pdf';
+      const format = /\b(word document|\.docx|docx|\.doc|word file|ms word)\b/i.test(prompt)
+        ? 'docx'
+        : /\b(markdown|\.md)\b/i.test(prompt)
+          ? 'md'
+          : /\b(\.txt|plain text)\b/i.test(prompt)
+            ? 'txt'
+            : 'pdf';
       const pageMatch = prompt.match(/\b(\d{1,2})\s+pages?\b/i);
       generatedDocument = await generateAiDocument({
         projectId: project.id,
