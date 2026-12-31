@@ -42,14 +42,27 @@ async function parseResponse<T>(res: Response): Promise<T> {
   return (await res.json()) as T;
 }
 
-/** Refresh token lives in an httpOnly cookie the browser sends automatically. */
+let refreshInFlight: Promise<AuthResponse | null> | null = null;
+
+/** Refresh token lives in an httpOnly cookie the browser sends automatically.
+ *  Single-flight prevents parallel 401s from rotating the same token family twice. */
 export async function refreshSession(): Promise<AuthResponse | null> {
-  const res = await fetch(`${API_BASE}/auth/refresh`, {
-    method: 'POST',
-    credentials: 'include',
-  });
-  if (!res.ok) return null;
-  return (await res.json()) as AuthResponse;
+  if (refreshInFlight) return refreshInFlight;
+  refreshInFlight = (async () => {
+    try {
+      const res = await fetch(`${API_BASE}/auth/refresh`, {
+        method: 'POST',
+        credentials: 'include',
+      });
+      if (!res.ok) return null;
+      return (await res.json()) as AuthResponse;
+    } catch {
+      return null;
+    } finally {
+      refreshInFlight = null;
+    }
+  })();
+  return refreshInFlight;
 }
 
 export async function apiRequest<T>(

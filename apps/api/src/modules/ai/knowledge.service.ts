@@ -108,6 +108,27 @@ const CURATED_FACTS: Array<{ test: RegExp; title: string; extract: string; url: 
     url: 'https://en.wikipedia.org/wiki/MS_Dhoni',
   },
   {
+    test: /chief minister of telangana|telangana chief minister/i,
+    title: 'Revanth Reddy — Chief Minister of Telangana',
+    extract:
+      'Anumula Revanth Reddy is the Chief Minister of Telangana, sworn in on 7 December 2023 as the state\'s second chief minister after the 2023 Telangana Legislative Assembly election. He leads the Indian National Congress government in the state.',
+    url: 'https://en.wikipedia.org/wiki/Revanth_Reddy',
+  },
+  {
+    test: /capital (?:city )?of telangana|telangana capital/i,
+    title: 'Hyderabad — Capital of Telangana',
+    extract:
+      'Hyderabad is the capital and largest city of the Indian state of Telangana, located on the Musi River on the Deccan Plateau. It was the capital of the former Andhra Pradesh until Telangana was formed in 2014.',
+    url: 'https://en.wikipedia.org/wiki/Hyderabad',
+  },
+  {
+    test: /\b(who is ram ?charan|ram ?charan)\b/i,
+    title: 'Ram Charan — Indian actor and producer',
+    extract:
+      'Ram Charan (born 27 March 1985) is an Indian actor and film producer who works in Telugu cinema. He is the son of actor Chiranjeevi, won the National Film Award for Best Actor for RRR (2022), and also starred in Rangasthalam and Magadheera.',
+    url: 'https://en.wikipedia.org/wiki/Ram_Charan',
+  },
+  {
     test: /prime minister of india/i,
     title: 'Prime Minister of India',
     extract:
@@ -276,22 +297,33 @@ export async function lookupKnowledge(prompt: string): Promise<KnowledgeResult |
     const res = await fetch(searchUrl, { headers, signal: AbortSignal.timeout(7000) });
     if (!res.ok) return null;
     const data = (await res.json()) as { query?: { search?: Array<{ title: string }> } };
-    const title = data.query?.search?.find((s) => isRelevantTitle(s.title, prompt))?.title;
-    if (!title) return null;
-
-    const pageUrl = `https://en.wikipedia.org/wiki/${encodeURIComponent(title.replace(/ /g, '_'))}`;
-    const extractRes = await fetch(
-      `https://en.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=1&exchars=12000&titles=${encodeURIComponent(title)}&format=json`,
-      { headers, signal: AbortSignal.timeout(7000) },
-    );
-    if (!extractRes.ok) return null;
-    const extractData = (await extractRes.json()) as {
-      query?: { pages?: Record<string, { extract?: string }> };
-    };
-    const pages = extractData.query?.pages;
-    const plainText = pages ? Object.values(pages)[0]?.extract : undefined;
-    if (!plainText || plainText.length < 60) return null;
-    return formatWikipediaStructured(title, plainText, pageUrl);
+    const candidates = (data.query?.search ?? []).filter((s) => isRelevantTitle(s.title, prompt)).slice(0, 4);
+    for (const candidate of candidates) {
+      const title = candidate.title;
+      const pageUrl = `https://en.wikipedia.org/wiki/${encodeURIComponent(title.replace(/ /g, '_'))}`;
+      const extractRes = await fetch(
+        `https://en.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=1&exchars=12000&titles=${encodeURIComponent(title)}&format=json`,
+        { headers, signal: AbortSignal.timeout(7000) },
+      );
+      if (!extractRes.ok) continue;
+      const extractData = (await extractRes.json()) as {
+        query?: { pages?: Record<string, { extract?: string }> };
+      };
+      const pages = extractData.query?.pages;
+      const plainText = pages ? Object.values(pages)[0]?.extract : undefined;
+      // Skip disambiguation / name pages ("given name and surname", "may refer to", "People with this name include").
+      if (
+        !plainText ||
+        plainText.length < 120 ||
+        /(?:may refer to|can (?:also )?refer to|given name and surname|people with this name include|for other uses)/i.test(
+          plainText.slice(0, 600),
+        )
+      ) {
+        continue;
+      }
+      return formatWikipediaStructured(title, plainText, pageUrl);
+    }
+    return null;
   } catch (error) {
     logger.debug({ error: (error as Error).message }, 'Wikipedia knowledge lookup unavailable');
     return null;

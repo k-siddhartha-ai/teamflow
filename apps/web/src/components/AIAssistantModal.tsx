@@ -101,6 +101,7 @@ export default function AIAssistantModal({
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const endRef = useRef<HTMLDivElement>(null);
+  const sendingRef = useRef(false);
 
   const loadHistory = useCallback(async () => {
     try {
@@ -142,6 +143,7 @@ export default function AIAssistantModal({
     }) => {
       setThinking(false);
       setStreaming(false);
+      sendingRef.current = false;
       setRequestId(null);
       setMessages((prev) => {
         const last = prev[prev.length - 1];
@@ -161,6 +163,7 @@ export default function AIAssistantModal({
       setError(msg);
       setThinking(false);
       setStreaming(false);
+      sendingRef.current = false;
       setRequestId(null);
       setMessages((prev) => prev.filter((m) => !m.streaming));
     };
@@ -212,7 +215,8 @@ export default function AIAssistantModal({
 
   function sendPrompt(raw: string) {
     const prompt = raw.trim() || (attachedDoc ? 'Explain this document' : '');
-    if (!prompt || !socket || streaming) return;
+    if (!prompt || !socket || streaming || sendingRef.current) return;
+    sendingRef.current = true;
     const doc = attachedDoc;
     setError('');
     setInput('');
@@ -235,6 +239,7 @@ export default function AIAssistantModal({
         if (res && !res.ok) {
           setError(res.message ?? 'AI request failed');
           setStreaming(false);
+          sendingRef.current = false;
           setThinking(false);
           setMessages((prev) => prev.filter((m) => !m.streaming));
         }
@@ -257,6 +262,7 @@ export default function AIAssistantModal({
   function stopGeneration() {
     if (requestId) socket?.emit('ai:stop', { requestId });
     setStreaming(false);
+    sendingRef.current = false;
     setThinking(false);
     setRequestId(null);
     setMessages((prev) => prev.map((m) => (m.streaming && m.content ? { ...m, streaming: false } : m)).filter((m) => m.content));

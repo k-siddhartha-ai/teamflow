@@ -955,7 +955,10 @@ export async function handleCopilotAsk(params: {
       toolUsed = 'document_request';
       content =
         'I don\'t see an uploaded document attached to this question. Please click the **+** button in the composer, upload your PDF/document, and ask again — I will then answer specifically from its contents (skills, objective, experience, education, or any other detail).';
-    } else if (knowledge && factualQuestion) {
+    } else if (knowledge && factualQuestion && !cfg.aiApiKey && !cfg.searchApiKey) {
+      // Only short-circuit to Wikipedia when no live LLM/search provider is configured.
+      // With a configured LLM or search key, answer with grounded live retrieval instead
+      // of generic encyclopedic headers or disambiguation pages.
       activeProvider = knowledge.source === 'structured' ? 'curated-structured' : 'wikipedia-live';
       toolUsed = 'knowledge_lookup';
       content =
@@ -1111,7 +1114,14 @@ export async function handleCopilotAsk(params: {
       content = answer.content;
       toolUsed = answer.toolUsed;
     }
-    content = enforceLineLimit(content, prompt);
+    content = enforceLineLimit(content, prompt).trim();
+    // Never persist an empty or source-only response (e.g. failed LLM with a bare citation).
+    if (!content || /^Source:\s*\[/i.test(content) || content.length < 20) {
+      const fallback = answerGeneral(prompt, ctx);
+      content = enforceLineLimit(fallback.content, prompt).trim();
+      toolUsed = fallback.toolUsed;
+      activeProvider = 'offline-engine';
+    }
     for (const word of content.split(/(\s+)/)) onChunk(word);
   }
 

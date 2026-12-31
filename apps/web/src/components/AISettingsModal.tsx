@@ -41,6 +41,10 @@ export default function AISettingsModal({ onClose, onSaved }: { onClose: () => v
 
   async function save(event: FormEvent) {
     event.preventDefault();
+    if (import.meta.env.PROD) {
+      setError('Cloud deployment uses server-managed keys. Live AI & Search are already connected.');
+      return;
+    }
     setBusy(true);
     setError('');
     try {
@@ -93,7 +97,11 @@ export default function AISettingsModal({ onClose, onSaved }: { onClose: () => v
             <span className="brand-gradient rounded-xl p-2.5 text-white shadow-sm"><KeyRound className="h-5 w-5" /></span>
             <div>
               <h3 className="text-base font-extrabold">Connect Live AI & Search</h3>
-              <p className="text-[11px] text-slate-500">Local dev keys · persist across restarts · admin only</p>
+              <p className="text-[11px] text-slate-500">
+                {import.meta.env.PROD
+                  ? 'Cloud keys configured by administrator · live AI & search active · admin only'
+                  : 'Local dev keys · persist across restarts · admin only'}
+              </p>
             </div>
           </div>
           <button onClick={onClose} className="rounded-lg p-2 text-slate-400 hover:bg-white hover:text-slate-700"><X className="h-5 w-5" /></button>
