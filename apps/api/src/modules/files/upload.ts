@@ -4,7 +4,10 @@ import path from 'node:path';
 import multer from 'multer';
 import { AppError } from '../../middleware/error';
 
-export const UPLOAD_DIR = path.resolve(__dirname, '../../../uploads');
+// Vercel Functions have a read-only source tree; only /tmp is writable.
+export const UPLOAD_DIR = process.env.VERCEL
+  ? '/tmp/teamflow-uploads'
+  : path.resolve(__dirname, '../../../uploads');
 fs.mkdirSync(UPLOAD_DIR, { recursive: true });
 
 const ALLOWED_MIME: Record<string, string> = {
